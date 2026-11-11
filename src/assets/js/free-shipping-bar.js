@@ -1509,6 +1509,21 @@ if (DEBUG) {
 
 .then(data => {
 
+    window.free_shipment_progressbarLastProgressData =
+        data;
+
+    window.free_shipment_progressbarExcludedGiftcardTotal =
+        Number(data?.excluded_giftcard_total || 0);
+
+    document.dispatchEvent(
+        new CustomEvent(
+            'free_shipment_progressbar_progress_data',
+            {
+                detail: data
+            }
+        )
+    );
+
     if (
         data
         &&

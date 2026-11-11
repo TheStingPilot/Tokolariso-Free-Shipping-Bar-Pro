@@ -57,6 +57,9 @@ wp-content/plugins/free-shipping-and-progressbar-pro/
         admin/
             menu.php
             settings.php
+    tests/
+        giftcard-shipping-diagnostics.php
+        pro-rata-shipping-vat-test.php
     README.md
     technical.md
 ```
@@ -363,6 +366,9 @@ Gift cards are:
 - excluded from the amount required for free shipping;
 - excluded from the progress-bar percentage;
 - prevented from making native WooCommerce `free_shipping` available when the regular merchandise total is still below the threshold;
+- passed a giftcard-excluded `contents_cost` to WooCommerce shipping packages so dynamic shipping plugins can calculate paid rates from the regular merchandise total;
+- removed giftcard cart items from WooCommerce shipping packages while keeping them visible in the actual cart and order totals;
+- restores the matching paid WBSNG shipping rate when WBSNG still returns a free rate below the giftcard-excluded threshold;
 - excluded from the Store API shipping-rate override that makes WBSNG rates free after the threshold;
 - excluded from source products and source categories for upsell matching;
 - excluded from frontend upsell products;
@@ -416,6 +422,9 @@ free-shipping-and-progressbar-pro/
         admin/
             menu.php
             settings.php
+    tests/
+        giftcard-shipping-diagnostics.php
+        pro-rata-shipping-vat-test.php
     README.md
     technical.md
 ```
@@ -429,6 +438,14 @@ Do not include historical zip files inside the installable zip.
 - Added explicit support for the Toko Lariso Giftcards product type `tokolarisogiftcard`.
 - Excluded cart items containing `tokolariso_giftcard` purchase data from free-shipping threshold totals.
 - Removed native WooCommerce `free_shipping` rates when only excluded giftcard value makes the raw cart total reach the threshold.
+- Adjusted WooCommerce shipping package `contents_cost` to the giftcard-excluded merchandise total so dynamic shipping plugins keep returning their normal paid rates below the threshold.
+- Removed giftcard line items from WooCommerce shipping package `contents` so shipping plugins that sum package contents also ignore giftcard value.
+- Restored a matching paid WBSNG rate from the WBSNG rule configuration when WBSNG or a related shipping/VAT integration still returns a zero-cost non-pickup rate while the regular merchandise total is below the threshold.
+- Restored paid WBSNG shipping as an inclusive amount and split it pro rata across cart tax classes, so giftcards remain 0% and the shipping VAT table stays balanced.
+- Rounded restored paid shipping cost and shipping tax to store currency precision before passing them back to WooCommerce, preventing fractional-cent drift in VAT specification displays.
+- Added a frontend-only VAT specification display correction for giftcard carts, keeping the 0% goods row equal to the excluded giftcard value while moving rounding cents to the 0% shipping row.
+- Added `tests/giftcard-shipping-diagnostics.php` to inspect cart giftcard exclusion, shipping packages, calculated rates, and WBSNG paid-rate detection on a test site.
+- Added `tests/pro-rata-shipping-vat-test.php` to verify the EUR 100.00 giftcard, EUR 2.75 regular product, and EUR 6.95 shipping scenario.
 - Documented that giftcard purchases do not count toward free delivery eligibility.
 
 ### 2.1.2 - 2026-09-10

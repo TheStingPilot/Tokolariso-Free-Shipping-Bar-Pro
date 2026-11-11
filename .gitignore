@@ -9,3 +9,4 @@ output/*.docx
 output/*.pdf
 output/*.tmp
 _UpdateGit.cmd
+_PluginAsText/*.*

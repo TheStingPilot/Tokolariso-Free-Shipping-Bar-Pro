@@ -135,6 +135,32 @@ Useful fields in the AJAX response:
 5. Open Cart Block and Checkout Block and confirm the same progress values appear after address/shipping changes.
 6. Enable debug mode and confirm `debug_excluded_cart_items` contains the giftcard line with a Toko Lariso exclusion reason.
 
+## Diagnostic Script
+
+Version `2.1.3` includes:
+
+```text
+tests/giftcard-shipping-diagnostics.php
+```
+
+Use it on a test site while logged in as an administrator or shop manager, or through WP-CLI:
+
+```bash
+wp eval-file wp-content/plugins/free-shipping-and-progressbar-pro/tests/giftcard-shipping-diagnostics.php
+```
+
+It reports current cart lines, giftcard exclusion reasons, eligible totals, shipping packages, calculated shipping rates, rate metadata, the paid WBSNG rate detected for the giftcard-excluded merchandise total, and the restored pro-rata shipping cost/tax breakdown for that rate.
+
+The standalone calculator test can be run without WordPress:
+
+```bash
+php tests/pro-rata-shipping-vat-test.php
+```
+
+It tests the known cases of EUR 100.00 at 0% plus EUR 2.52293578 at 9%, and EUR 50.00 at 0% plus EUR 11.35321101 at 9%, both with EUR 6.95 shipping including VAT. Restored shipping cost and tax are rounded to store currency precision before being passed back to WooCommerce, preventing fractional-cent drift in VAT specification displays.
+
+The frontend also includes a display-only correction for the WooCommerce VAT specification when a giftcard cart causes rounding cents to be shown against the 0% goods/tax detail rows. The correction uses the AJAX `excluded_giftcard_total` value as its source, keeps the 0% goods row equal to the excluded giftcard value, moves the rounding cent to the 0% shipping row, and leaves WooCommerce cart totals unchanged.
+
 ## Packaging
 
 The uploadable zip must contain the plugin folder:
@@ -143,6 +169,7 @@ The uploadable zip must contain the plugin folder:
 free-shipping-and-progressbar-pro/
     assets/
     includes/
+    tests/
     free-shipping-and-progressbar-pro.php
     LICENSE.md
     README.md
