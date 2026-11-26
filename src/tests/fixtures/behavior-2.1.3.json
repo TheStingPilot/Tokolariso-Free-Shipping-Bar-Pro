@@ -1,0 +1,2365 @@
+{
+    "hooks": [
+        [
+            "plugins_loaded",
+            "free_shipment_progressbar_init",
+            10,
+            1
+        ],
+        [
+            "admin_init",
+            "free_shipment_progressbar_sync_wpml_string_source_language",
+            10,
+            1
+        ],
+        [
+            "admin_menu",
+            "free_shipment_progressbar_admin_menu",
+            10,
+            1
+        ],
+        [
+            "admin_enqueue_scripts",
+            "free_shipment_progressbar_admin_assets",
+            10,
+            1
+        ],
+        [
+            "wp_ajax_free_shipment_progressbar_search_products",
+            "free_shipment_progressbar_search_products",
+            10,
+            1
+        ],
+        [
+            "wp_footer",
+            "Closure",
+            5,
+            1
+        ],
+        [
+            "wp_enqueue_scripts",
+            "free_shipment_progressbar_add_missing_blocks_dependencies",
+            100,
+            1
+        ],
+        [
+            "woocommerce_cart_shipping_packages",
+            "free_shipment_progressbar_adjust_shipping_package_contents_cost",
+            9999,
+            1
+        ],
+        [
+            "woocommerce_package_rates",
+            "free_shipment_progressbar_force_wbsng_free_shipping",
+            9999,
+            2
+        ],
+        [
+            "wp_footer",
+            "Closure",
+            10,
+            1
+        ],
+        [
+            "wp_ajax_get_free_shipping_progress",
+            "free_shipment_progressbar_get_free_shipping_progress",
+            10,
+            1
+        ],
+        [
+            "wp_ajax_nopriv_get_free_shipping_progress",
+            "free_shipment_progressbar_get_free_shipping_progress",
+            10,
+            1
+        ],
+        [
+            "wp_ajax_free_shipment_progressbar_add_upsell_to_cart",
+            "free_shipment_progressbar_add_upsell_to_cart",
+            10,
+            1
+        ],
+        [
+            "wp_ajax_nopriv_free_shipment_progressbar_add_upsell_to_cart",
+            "free_shipment_progressbar_add_upsell_to_cart",
+            10,
+            1
+        ],
+        [
+            "woocommerce_store_api_cart_shipping_rates",
+            "free_shipment_progressbar_fix_store_api_shipping_rates",
+            9999,
+            2
+        ],
+        [
+            "wp_footer",
+            "Closure",
+            999999,
+            1
+        ]
+    ],
+    "default_rules": [
+        {
+            "enabled": true,
+            "priority": 100,
+            "source_categories": [
+                59
+            ],
+            "target_categories": [
+                1880,
+                35,
+                30,
+                32,
+                3480,
+                3477
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 99,
+            "source_categories": [
+                1880
+            ],
+            "target_categories": [
+                59
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 99,
+            "source_categories": [
+                35
+            ],
+            "target_categories": [
+                59
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 99,
+            "source_categories": [
+                30
+            ],
+            "target_categories": [
+                59
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 99,
+            "source_categories": [
+                32
+            ],
+            "target_categories": [
+                59
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 99,
+            "source_categories": [
+                3480
+            ],
+            "target_categories": [
+                59
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 99,
+            "source_categories": [
+                3477
+            ],
+            "target_categories": [
+                59
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 90,
+            "source_categories": [
+                32
+            ],
+            "target_categories": [
+                34,
+                35,
+                30
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 89,
+            "source_categories": [
+                34
+            ],
+            "target_categories": [
+                32
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 89,
+            "source_categories": [
+                35
+            ],
+            "target_categories": [
+                32
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 89,
+            "source_categories": [
+                30
+            ],
+            "target_categories": [
+                32
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 80,
+            "source_categories": [
+                204
+            ],
+            "target_categories": [
+                172
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 79,
+            "source_categories": [
+                172
+            ],
+            "target_categories": [
+                204
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 70,
+            "source_categories": [
+                208
+            ],
+            "target_categories": [
+                34
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 69,
+            "source_categories": [
+                34
+            ],
+            "target_categories": [
+                208
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 60,
+            "source_categories": [
+                172
+            ],
+            "target_categories": [
+                3480
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 59,
+            "source_categories": [
+                3480
+            ],
+            "target_categories": [
+                172
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 50,
+            "source_categories": [
+                157
+            ],
+            "target_categories": [
+                21,
+                224,
+                2019,
+                19,
+                177,
+                1857
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 49,
+            "source_categories": [
+                21
+            ],
+            "target_categories": [
+                157
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 49,
+            "source_categories": [
+                224
+            ],
+            "target_categories": [
+                157
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 49,
+            "source_categories": [
+                2019
+            ],
+            "target_categories": [
+                157
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 49,
+            "source_categories": [
+                19
+            ],
+            "target_categories": [
+                157
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 49,
+            "source_categories": [
+                177
+            ],
+            "target_categories": [
+                157
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 49,
+            "source_categories": [
+                1857
+            ],
+            "target_categories": [
+                157
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 40,
+            "source_categories": [
+                3478
+            ],
+            "target_categories": [
+                3477,
+                3479,
+                3480
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 39,
+            "source_categories": [
+                3477
+            ],
+            "target_categories": [
+                3478
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 39,
+            "source_categories": [
+                3479
+            ],
+            "target_categories": [
+                3478
+            ],
+            "source_products": [],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 39,
+            "source_categories": [
+                3480
+            ],
+            "target_categories": [
+                3478
+            ],
+            "source_products": [],
+            "target_products": []
+        }
+    ],
+    "normalized_rules": [
+        {
+            "enabled": false,
+            "priority": 9,
+            "source_categories": [],
+            "target_categories": [],
+            "source_products": [
+                5
+            ],
+            "target_products": []
+        },
+        {
+            "enabled": true,
+            "priority": 8,
+            "source_categories": [
+                3,
+                4
+            ],
+            "target_categories": [],
+            "source_products": [],
+            "target_products": [
+                2,
+                7
+            ]
+        }
+    ],
+    "intervals": {
+        "0": 0,
+        "1": 5,
+        "5": 5,
+        "30": 30,
+        "400": 300
+    },
+    "format": "100% two one one",
+    "giftcard_types": {
+        "simple": "",
+        "tokolarisogiftcard": "tokolariso_giftcard_product_type",
+        "wxgiftcard": "giftcard_product_type",
+        "wpc_gift_card": "giftcard_product_type",
+        "giftcard": "giftcard_product_type",
+        "gift_card": "giftcard_product_type",
+        "wgm_gift_card": "giftcard_product_type",
+        "pw-gift-card": "giftcard_product_type",
+        "yith_gift_card": "giftcard_product_type"
+    },
+    "giftcard_meta": {
+        "_wpcgc_amounts": "wpc_gift_card_meta",
+        "_wpcgc_header_images": "wpc_gift_card_meta",
+        "_wpcgc_allow_custom": "wpc_gift_card_meta",
+        "_wpcgc_individual_use": "wpc_gift_card_meta",
+        "_wpcgc_allow_upload": "wpc_gift_card_meta",
+        "_wpcgc_custom_min": "wpc_gift_card_meta",
+        "_wpcgc_custom_max": "wpc_gift_card_meta",
+        "_wpcgc_expires_days": "wpc_gift_card_meta"
+    },
+    "legacy_meta": "giftcard_meta",
+    "name_not_marker": "",
+    "cart_marker": "tokolariso_giftcard_cart_item",
+    "invalid_marker": "",
+    "cart": {
+        "empty": {
+            "totals": {
+                "eligible_total": 0,
+                "eligible_subtotal": 0,
+                "eligible_subtotal_tax": 0,
+                "excluded_giftcard_total": 0,
+                "excluded_giftcard_subtotal": 0,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 0,
+                "excluded_giftcard_count": 0,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.376146789,
+                "taxes": [],
+                "total": 6.376146789
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": []
+                }
+            ],
+            "classic_rates": {
+                "free_shipping:1": {
+                    "method_id": "free_shipping",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                },
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 6.376146789,
+                    "taxes": [],
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 6.376146789,
+                        "free_shipment_progressbar_restored_taxes": [],
+                        "free_shipment_progressbar_restored_total": 6.376146789
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "free_shipping:1",
+                            "method_id": "free_shipping",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        },
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "638",
+                            "taxes": [],
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "638",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 6.376146789,
+                            "free_shipment_progressbar_restored_taxes": [],
+                            "free_shipment_progressbar_restored_total": 6.376146789
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": false,
+                "empty_cart": true,
+                "cart_count": 0
+            }
+        },
+        "gift_only": {
+            "totals": {
+                "eligible_total": 0,
+                "eligible_subtotal": 0,
+                "eligible_subtotal_tax": 0,
+                "excluded_giftcard_total": 100,
+                "excluded_giftcard_subtotal": 100,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 0,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": true
+            },
+            "vat": {
+                "cost": 6.38,
+                "taxes": [],
+                "total": 6.38
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [],
+                    "contents_cost": 0,
+                    "free_shipment_progressbar_eligible_total": 0,
+                    "free_shipment_progressbar_excluded_giftcard_total": 100
+                }
+            ],
+            "classic_rates": {
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 6.38,
+                    "taxes": [],
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 6.38,
+                        "free_shipment_progressbar_restored_taxes": [],
+                        "free_shipment_progressbar_restored_total": 6.38
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "638",
+                            "taxes": [],
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "638",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 6.38,
+                            "free_shipment_progressbar_restored_taxes": [],
+                            "free_shipment_progressbar_restored_total": 6.38
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": false,
+                "show_progress": false,
+                "percent": 0,
+                "message": "",
+                "total": 0,
+                "minimum": 45,
+                "remaining": 0,
+                "cart_count": 1,
+                "eligible_cart_count": 0,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 100,
+                "has_only_giftcards": true,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "normal": {
+            "totals": {
+                "eligible_total": 2.75,
+                "eligible_subtotal": 2.52293578,
+                "eligible_subtotal_tax": 0.22706422,
+                "excluded_giftcard_total": 0,
+                "excluded_giftcard_subtotal": 0,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 0,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.38,
+                "taxes": {
+                    "9": 0.57
+                },
+                "total": 6.95
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 1,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "Product",
+                                "children": [],
+                                "tax_class": ""
+                            },
+                            "product_id": 1,
+                            "variation_id": 0,
+                            "quantity": 1,
+                            "line_subtotal": 2.52293578,
+                            "line_subtotal_tax": 0.22706422,
+                            "line_total": 1.26146789,
+                            "line_tax": 0.11353211
+                        }
+                    ]
+                }
+            ],
+            "classic_rates": {
+                "free_shipping:1": {
+                    "method_id": "free_shipping",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                },
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 6.38,
+                    "taxes": {
+                        "9": 0.57
+                    },
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 6.38,
+                        "free_shipment_progressbar_restored_taxes": {
+                            "9": 0.57
+                        },
+                        "free_shipment_progressbar_restored_total": 6.95
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "free_shipping:1",
+                            "method_id": "free_shipping",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        },
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "638",
+                            "taxes": {
+                                "9": 0.57
+                            },
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "638",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 6.38,
+                            "free_shipment_progressbar_restored_taxes": {
+                                "9": 0.57
+                            },
+                            "free_shipment_progressbar_restored_total": 6.95
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 6,
+                "message": "Add EUR 42.25 for free shipping and save EUR 6.95 🚚",
+                "mobile_message": "EUR 42.25 left for free shipping. Save EUR 6.95",
+                "total": 2.75,
+                "minimum": 45,
+                "remaining": 42.25,
+                "shipping_saving": 6.95,
+                "cart_count": 1,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 0,
+                "excluded_giftcard_total": 0,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "mixed": {
+            "totals": {
+                "eligible_total": 2.75,
+                "eligible_subtotal": 2.52293578,
+                "eligible_subtotal_tax": 0.22706422,
+                "excluded_giftcard_total": 100,
+                "excluded_giftcard_subtotal": 100,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.94,
+                "taxes": {
+                    "9": 0.01
+                },
+                "total": 6.95
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 1,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "Product",
+                                "children": [],
+                                "tax_class": ""
+                            },
+                            "product_id": 1,
+                            "variation_id": 0,
+                            "quantity": 1,
+                            "line_subtotal": 2.52293578,
+                            "line_subtotal_tax": 0.22706422,
+                            "line_total": 1.26146789,
+                            "line_tax": 0.11353211
+                        }
+                    ],
+                    "contents_cost": 2.75,
+                    "free_shipment_progressbar_eligible_total": 2.75,
+                    "free_shipment_progressbar_excluded_giftcard_total": 100
+                }
+            ],
+            "classic_rates": {
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 6.94,
+                    "taxes": {
+                        "9": 0.01
+                    },
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 6.94,
+                        "free_shipment_progressbar_restored_taxes": {
+                            "9": 0.01
+                        },
+                        "free_shipment_progressbar_restored_total": 6.95
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "694",
+                            "taxes": {
+                                "9": 0.01
+                            },
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "694",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 6.94,
+                            "free_shipment_progressbar_restored_taxes": {
+                                "9": 0.01
+                            },
+                            "free_shipment_progressbar_restored_total": 6.95
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 6,
+                "message": "Add EUR 42.25 for free shipping and save EUR 6.95 🚚",
+                "mobile_message": "EUR 42.25 left for free shipping. Save EUR 6.95",
+                "total": 2.75,
+                "minimum": 45,
+                "remaining": 42.25,
+                "shipping_saving": 6.95,
+                "cart_count": 2,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 100,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "mixed_discount": {
+            "totals": {
+                "eligible_total": 12.375,
+                "eligible_subtotal": 11.35321101,
+                "eligible_subtotal_tax": 1.02178899,
+                "excluded_giftcard_total": 50,
+                "excluded_giftcard_subtotal": 50,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 6,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.84,
+                "taxes": {
+                    "9": 0.11
+                },
+                "total": 6.95
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 1,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "Product",
+                                "children": [],
+                                "tax_class": ""
+                            },
+                            "product_id": 1,
+                            "variation_id": 0,
+                            "quantity": 6,
+                            "line_subtotal": 11.35321101,
+                            "line_subtotal_tax": 1.02178899,
+                            "line_total": 5.676605505,
+                            "line_tax": 0.510894495
+                        }
+                    ],
+                    "contents_cost": 12.375,
+                    "free_shipment_progressbar_eligible_total": 12.375,
+                    "free_shipment_progressbar_excluded_giftcard_total": 50
+                }
+            ],
+            "classic_rates": {
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 6.84,
+                    "taxes": {
+                        "9": 0.11
+                    },
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 6.84,
+                        "free_shipment_progressbar_restored_taxes": {
+                            "9": 0.11
+                        },
+                        "free_shipment_progressbar_restored_total": 6.95
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "684",
+                            "taxes": {
+                                "9": 0.11
+                            },
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "684",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 6.84,
+                            "free_shipment_progressbar_restored_taxes": {
+                                "9": 0.11
+                            },
+                            "free_shipment_progressbar_restored_total": 6.95
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 28,
+                "message": "Add EUR 32.63 for free shipping and save EUR 6.95 🚚",
+                "mobile_message": "EUR 32.63 left for free shipping. Save EUR 6.95",
+                "total": 12.375,
+                "minimum": 45,
+                "remaining": 32.625,
+                "shipping_saving": 6.95,
+                "cart_count": 7,
+                "eligible_cart_count": 6,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 50,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "at_threshold": {
+            "totals": {
+                "eligible_total": 45,
+                "eligible_subtotal": 45,
+                "eligible_subtotal_tax": 0,
+                "excluded_giftcard_total": 50,
+                "excluded_giftcard_subtotal": 50,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.95,
+                "taxes": [],
+                "total": 6.95
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 1,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "Product",
+                                "children": [],
+                                "tax_class": ""
+                            },
+                            "product_id": 1,
+                            "variation_id": 0,
+                            "quantity": 1,
+                            "line_subtotal": 45,
+                            "line_subtotal_tax": 0,
+                            "line_total": 22.5,
+                            "line_tax": 0
+                        }
+                    ],
+                    "contents_cost": 45,
+                    "free_shipment_progressbar_eligible_total": 45,
+                    "free_shipment_progressbar_excluded_giftcard_total": 50
+                }
+            ],
+            "classic_rates": {
+                "free_shipping:1": {
+                    "method_id": "free_shipping",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                },
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": {
+                        "free_shipment_progressbar_free_shipping": "yes"
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "free_shipping:1",
+                            "method_id": "free_shipping",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": "0",
+                                    "precision": 6
+                                }
+                            }
+                        },
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": "0",
+                                    "precision": 6
+                                }
+                            }
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": "0",
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 100,
+                "message": "You have free shipping 🎉",
+                "mobile_message": "You have free shipping 🎉",
+                "total": 45,
+                "minimum": 45,
+                "remaining": 0,
+                "shipping_saving": 6.95,
+                "cart_count": 2,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 50,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "below_threshold": {
+            "totals": {
+                "eligible_total": 44.99,
+                "eligible_subtotal": 44.99,
+                "eligible_subtotal_tax": 0,
+                "excluded_giftcard_total": 50,
+                "excluded_giftcard_subtotal": 50,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.95,
+                "taxes": [],
+                "total": 6.95
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 1,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "Product",
+                                "children": [],
+                                "tax_class": ""
+                            },
+                            "product_id": 1,
+                            "variation_id": 0,
+                            "quantity": 1,
+                            "line_subtotal": 44.99,
+                            "line_subtotal_tax": 0,
+                            "line_total": 22.495,
+                            "line_tax": 0
+                        }
+                    ],
+                    "contents_cost": 44.99,
+                    "free_shipment_progressbar_eligible_total": 44.99,
+                    "free_shipment_progressbar_excluded_giftcard_total": 50
+                }
+            ],
+            "classic_rates": {
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 6.95,
+                    "taxes": [],
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 6.95,
+                        "free_shipment_progressbar_restored_taxes": [],
+                        "free_shipment_progressbar_restored_total": 6.95
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "695",
+                            "taxes": [],
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "695",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 6.95,
+                            "free_shipment_progressbar_restored_taxes": [],
+                            "free_shipment_progressbar_restored_total": 6.95
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 100,
+                "message": "Add EUR 0.01 for free shipping and save EUR 6.95 🚚",
+                "mobile_message": "EUR 0.01 left for free shipping. Save EUR 6.95",
+                "total": 44.99,
+                "minimum": 45,
+                "remaining": 0.00999999999999801,
+                "shipping_saving": 6.95,
+                "cart_count": 2,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 50,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "above_threshold": {
+            "totals": {
+                "eligible_total": 45.01,
+                "eligible_subtotal": 45.01,
+                "eligible_subtotal_tax": 0,
+                "excluded_giftcard_total": 50,
+                "excluded_giftcard_subtotal": 50,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 6.95,
+                "taxes": [],
+                "total": 6.95
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 1,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "Product",
+                                "children": [],
+                                "tax_class": ""
+                            },
+                            "product_id": 1,
+                            "variation_id": 0,
+                            "quantity": 1,
+                            "line_subtotal": 45.01,
+                            "line_subtotal_tax": 0,
+                            "line_total": 22.505,
+                            "line_tax": 0
+                        }
+                    ],
+                    "contents_cost": 45.01,
+                    "free_shipment_progressbar_eligible_total": 45.01,
+                    "free_shipment_progressbar_excluded_giftcard_total": 50
+                }
+            ],
+            "classic_rates": {
+                "free_shipping:1": {
+                    "method_id": "free_shipping",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                },
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": {
+                        "free_shipment_progressbar_free_shipping": "yes"
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "free_shipping:1",
+                            "method_id": "free_shipping",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": "0",
+                                    "precision": 6
+                                }
+                            }
+                        },
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": "0",
+                                    "precision": 6
+                                }
+                            }
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": "0",
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 100,
+                "message": "You have free shipping 🎉",
+                "mobile_message": "You have free shipping 🎉",
+                "total": 45.01,
+                "minimum": 45,
+                "remaining": 0,
+                "shipping_saving": 6.95,
+                "cart_count": 2,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 50,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        },
+        "high_tax": {
+            "totals": {
+                "eligible_total": 12.1,
+                "eligible_subtotal": 10,
+                "eligible_subtotal_tax": 2.1,
+                "excluded_giftcard_total": 50,
+                "excluded_giftcard_subtotal": 50,
+                "excluded_giftcard_subtotal_tax": 0,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "has_only_giftcards": false
+            },
+            "vat": {
+                "cost": 7.5,
+                "taxes": {
+                    "21": 0.22
+                },
+                "total": 7.72
+            },
+            "packages": [
+                {
+                    "destination": {
+                        "country": "NL"
+                    },
+                    "contents": [
+                        {
+                            "data": {
+                                "id": 3,
+                                "type": "simple",
+                                "parent": 0,
+                                "price": 5,
+                                "stock": true,
+                                "name": "High",
+                                "children": [],
+                                "tax_class": "high"
+                            },
+                            "product_id": 3,
+                            "variation_id": 0,
+                            "quantity": 1,
+                            "line_subtotal": 10,
+                            "line_subtotal_tax": 2.1,
+                            "line_total": 5,
+                            "line_tax": 1.05
+                        }
+                    ],
+                    "contents_cost": 12.1,
+                    "free_shipment_progressbar_eligible_total": 12.1,
+                    "free_shipment_progressbar_excluded_giftcard_total": 50
+                }
+            ],
+            "classic_rates": {
+                "wbsng:2": {
+                    "method_id": "wbsng",
+                    "cost": 7.5,
+                    "taxes": {
+                        "21": 0.22
+                    },
+                    "label": "Delivery",
+                    "meta": {
+                        "free_shipment_progressbar_paid_shipping_restored": "yes",
+                        "free_shipment_progressbar_restored_cost": 7.5,
+                        "free_shipment_progressbar_restored_taxes": {
+                            "21": 0.22
+                        },
+                        "free_shipment_progressbar_restored_total": 7.72
+                    }
+                },
+                "local_pickup:3": {
+                    "method_id": "local_pickup",
+                    "cost": 0,
+                    "taxes": [],
+                    "label": "Delivery (Gratis)",
+                    "meta": []
+                }
+            },
+            "store_rates": [
+                {
+                    "shipping_rates": [
+                        {
+                            "rate_id": "wbsng:1",
+                            "method_id": "wbsng",
+                            "price": "750",
+                            "taxes": {
+                                "21": 0.22
+                            },
+                            "name": "Delivery",
+                            "prices": {
+                                "price": "750",
+                                "raw_prices": {
+                                    "price": 6.376146789,
+                                    "precision": 6
+                                }
+                            },
+                            "free_shipment_progressbar_paid_shipping_restored": true,
+                            "free_shipment_progressbar_restored_cost": 7.5,
+                            "free_shipment_progressbar_restored_taxes": {
+                                "21": 0.22
+                            },
+                            "free_shipment_progressbar_restored_total": 7.72
+                        },
+                        {
+                            "rate_id": "local_pickup:1",
+                            "method_id": "local_pickup",
+                            "price": "0",
+                            "taxes": [],
+                            "name": "Delivery (Gratis)",
+                            "prices": {
+                                "price": "0",
+                                "raw_prices": {
+                                    "price": 0,
+                                    "precision": 6
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ajax": {
+                "show": true,
+                "show_progress": true,
+                "percent": 27,
+                "message": "Add EUR 32.90 for free shipping and save EUR 6.95 🚚",
+                "mobile_message": "EUR 32.90 left for free shipping. Save EUR 6.95",
+                "total": 12.1,
+                "minimum": 45,
+                "remaining": 32.9,
+                "shipping_saving": 6.95,
+                "cart_count": 2,
+                "eligible_cart_count": 1,
+                "excluded_giftcard_count": 1,
+                "excluded_giftcard_total": 50,
+                "has_only_giftcards": false,
+                "address_source": "customer_city_fallback",
+                "address": {
+                    "country": "NL",
+                    "postcode": "",
+                    "city": ""
+                },
+                "upsells": [],
+                "debug_shipping_data": {
+                    "zone": [],
+                    "minimum": 45,
+                    "has_free_shipping": true,
+                    "debug_methods": [
+                        {
+                            "id": "free_shipping",
+                            "instance_id": 1,
+                            "title": "Native",
+                            "enabled": "yes",
+                            "config": false
+                        },
+                        {
+                            "id": "wbsng",
+                            "instance_id": 2,
+                            "title": "WBSNG",
+                            "enabled": "yes",
+                            "config": {
+                                "methods": [
+                                    {
+                                        "rules": [
+                                            {
+                                                "price": {
+                                                    "max": 44.99
+                                                },
+                                                "charge": {
+                                                    "base": "6,376146789"
+                                                }
+                                            },
+                                            {
+                                                "price": {
+                                                    "min": 45
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "debug_excluded_cart_items": []
+            }
+        }
+    },
+    "debug_exclusions": [
+        {
+            "cart_item_key": 1,
+            "product_id": 2,
+            "variation_id": 0,
+            "quantity": 1,
+            "name": "Product",
+            "excluded_reason": "tokolariso_giftcard_product_type"
+        }
+    ],
+    "zones": [
+        {
+            "zone": null,
+            "minimum": 0,
+            "has_free_shipping": false
+        },
+        {
+            "zone": [],
+            "minimum": 0,
+            "has_free_shipping": false,
+            "debug_methods": []
+        },
+        {
+            "zone": [],
+            "minimum": 45,
+            "has_free_shipping": true,
+            "debug_methods": [
+                {
+                    "id": "free_shipping",
+                    "instance_id": 1,
+                    "title": "Native",
+                    "enabled": "yes",
+                    "config": false
+                },
+                {
+                    "id": "wbsng",
+                    "instance_id": 2,
+                    "title": "WBSNG",
+                    "enabled": "yes",
+                    "config": {
+                        "methods": [
+                            {
+                                "rules": [
+                                    {
+                                        "price": {
+                                            "max": 44.99
+                                        },
+                                        "charge": {
+                                            "base": "6,376146789"
+                                        }
+                                    },
+                                    {
+                                        "price": {
+                                            "min": 45
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "amounts": {
+        "": null,
+        "EUR 6,95": 6.95,
+        "1.234,56": 1234.56,
+        "-": null,
+        "0": 0,
+        "0.0": 0
+    },
+    "rule_boundaries": {
+        "44.99": false,
+        "45": true,
+        "45.01": false
+    },
+    "paid_fallback": 6.376146789,
+    "upsells": {
+        "defaults": [
+            {
+                "id": 11,
+                "name": "Alpha",
+                "price": "EUR 5.00",
+                "image": "/image/11"
+            },
+            {
+                "id": 10,
+                "name": "Zulu",
+                "price": "EUR 5.00",
+                "image": "/image/10"
+            }
+        ],
+        "priorities_variations": [
+            {
+                "id": 10,
+                "name": "Zulu",
+                "price": "EUR 5.00",
+                "image": "/image/10"
+            },
+            {
+                "id": 11,
+                "name": "Alpha",
+                "price": "EUR 5.00",
+                "image": "/image/11"
+            },
+            {
+                "id": 17,
+                "name": "Sauce (small)",
+                "price": "EUR 5.00",
+                "image": "/image/17"
+            }
+        ],
+        "limit": [
+            {
+                "id": 10,
+                "name": "Zulu",
+                "price": "EUR 5.00",
+                "image": "/image/10"
+            }
+        ],
+        "fallback": [
+            {
+                "id": 10,
+                "name": "Zulu",
+                "price": "EUR 5.00",
+                "image": "/image/10"
+            },
+            {
+                "id": 11,
+                "name": "Alpha",
+                "price": "EUR 5.00",
+                "image": "/image/11"
+            },
+            {
+                "id": 17,
+                "name": "Sauce (small)",
+                "price": "EUR 5.00",
+                "image": "/image/17"
+            }
+        ],
+        "gift_only": []
+    },
+    "wpml": {
+        "context": {
+            "category_ids": [
+                59
+            ],
+            "product_ids": [
+                1
+            ]
+        },
+        "language": "nl",
+        "admin_en": true,
+        "admin_nl": false,
+        "requested": "it"
+    },
+    "admin_search_tokens": [
+        true,
+        false
+    ],
+    "ajax_stale_progress_nonce": {
+        "show": true,
+        "show_progress": true,
+        "percent": 6,
+        "message": "Add EUR 42.25 for free shipping and save EUR 6.95 🚚",
+        "mobile_message": "EUR 42.25 left for free shipping. Save EUR 6.95",
+        "total": 2.75,
+        "minimum": 45,
+        "remaining": 42.25,
+        "shipping_saving": 6.95,
+        "cart_count": 2,
+        "eligible_cart_count": 1,
+        "excluded_giftcard_count": 1,
+        "excluded_giftcard_total": 100,
+        "has_only_giftcards": false,
+        "address_source": "ajax",
+        "address": {
+            "country": "BE",
+            "postcode": "1000",
+            "city": "Brussels"
+        },
+        "upsells": [
+            {
+                "id": 10,
+                "name": "Zulu",
+                "price": "EUR 5.00",
+                "image": "/image/10"
+            },
+            {
+                "id": 11,
+                "name": "Alpha",
+                "price": "EUR 5.00",
+                "image": "/image/11"
+            },
+            {
+                "id": 17,
+                "name": "Sauce (small)",
+                "price": "EUR 5.00",
+                "image": "/image/17"
+            }
+        ],
+        "debug_shipping_data": {
+            "zone": [],
+            "minimum": 45,
+            "has_free_shipping": true,
+            "debug_methods": [
+                {
+                    "id": "free_shipping",
+                    "instance_id": 1,
+                    "title": "Native",
+                    "enabled": "yes",
+                    "config": false
+                },
+                {
+                    "id": "wbsng",
+                    "instance_id": 2,
+                    "title": "WBSNG",
+                    "enabled": "yes",
+                    "config": {
+                        "methods": [
+                            {
+                                "rules": [
+                                    {
+                                        "price": {
+                                            "max": 44.99
+                                        },
+                                        "charge": {
+                                            "base": "6,376146789"
+                                        }
+                                    },
+                                    {
+                                        "price": {
+                                            "min": 45
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "debug_excluded_cart_items": []
+    },
+    "ajax_invalid_write_nonce": {
+        "success": false,
+        "message": "Ongeldige sessie"
+    },
+    "ajax_variation_add": {
+        "success": true
+    },
+    "added_arguments": [
+        [
+            16,
+            1,
+            17,
+            {
+                "attribute_size": "small"
+            }
+        ]
+    ],
+    "recalculations": 1,
+    "no_cart": {
+        "totals": {
+            "eligible_total": 0,
+            "eligible_subtotal": 0,
+            "eligible_subtotal_tax": 0,
+            "excluded_giftcard_total": 0,
+            "excluded_giftcard_subtotal": 0,
+            "excluded_giftcard_subtotal_tax": 0,
+            "eligible_cart_count": 0,
+            "excluded_giftcard_count": 0,
+            "has_only_giftcards": false
+        },
+        "ajax": {
+            "show": false
+        }
+    },
+    "footer": {
+        "5": {
+            "bytes": 509,
+            "sha256": "e546278ec42361985dd206ad5337380f75a1df547524a01b9014925ba944cddf"
+        },
+        "9": {
+            "bytes": 54382,
+            "sha256": "4d6842dc3104ba54344d65c32009911a6f8491d27be34306932ec0a854f78f8a"
+        },
+        "15": {
+            "bytes": 16388,
+            "sha256": "7c8f99d5eb936d826297ac117efb38fd1e521d78b7156b335cac5cfd8e0f19b0"
+        }
+    }
+}

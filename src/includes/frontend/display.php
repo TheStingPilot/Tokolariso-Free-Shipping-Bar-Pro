@@ -1,3 +1,502 @@
+<?php
+add_action('wp_footer', function () {
+
+    if(
+        is_admin()
+        || is_order_received_page()
+    ){
+        return;
+    } // END if
+
+?>
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --fsb-height: 0px;
+    --fsb-admin-offset: 0px;
+}
+
+/*
+ * WordPress adminbar staat fixed boven de site.
+ * Als een beheerder is ingelogd, schuiven de free shipping bar
+ * en de Sydney headers onder de adminbar mee.
+ */
+
+body.admin-bar {
+
+    --fsb-admin-offset: 32px;
+}
+
+@media screen and (max-width: 782px) {
+
+    body.admin-bar {
+
+        --fsb-admin-offset: 46px;
+    }
+}
+
+/* =========================================
+   CART COUNTER PULSE
+========================================= */
+
+.count-number.pulse {
+
+    animation:
+        free-shipment-progressbar-cart-pulse
+        0.35s ease;
+}
+
+@keyframes free-shipment-progressbar-cart-pulse {
+
+    0% {
+
+        transform: scale(1);
+    }
+
+    50% {
+
+        transform: scale(1.35);
+    }
+
+    100% {
+
+        transform: scale(1);
+    }
+}
+	
+	
+/* =========================================================
+   FREE SHIPPING BAR
+========================================================= */
+
+#free-shipping-bar {
+
+    position: sticky;
+
+    top: var(--fsb-admin-offset);
+
+    width: 100%;
+
+    z-index: 1000;
+
+    background: #111;
+    color: #fff;
+
+    padding: 14px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    margin-bottom: 0 !important;
+}
+
+/* =========================================================
+   DESKTOP HEADER
+========================================================= */
+
+#masthead {
+
+    position: sticky !important;
+
+    top: calc(
+        var(--fsb-admin-offset)
+        +
+        max(
+            0px,
+            var(--fsb-height) - 1px
+        )
+    ) !important;
+
+    z-index: 990 !important;
+
+    overflow: visible !important;
+
+    margin-top: 0 !important;
+}
+
+/* =========================================================
+   MOBILE HEADER
+========================================================= */
+
+#masthead-mobile {
+
+    position: sticky !important;
+
+    top: calc(
+        var(--fsb-admin-offset)
+        +
+        max(
+            0px,
+            var(--fsb-height) - 1px
+        )
+    ) !important;
+
+    z-index: 990 !important;
+
+    overflow: visible !important;
+
+    margin-top: 0 !important;
+}
+
+/* =========================================================
+   HERO / HEADER IMAGE
+========================================================= */
+
+.sydney-hero-area,
+.custom-header,
+.page-header,
+.header-image {
+
+    position: relative;
+
+    z-index: 1;
+}
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+#free-shipping-bar .msg {
+
+    width: 100%;
+    max-width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(13px, 1.4vw, 20px);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+#free-shipping-bar .progress {
+
+    width: 100%;
+    max-width: 700px;
+
+    height: 6px;
+
+    margin-top: 10px;
+
+    background: rgba(255,255,255,.2);
+
+    border-radius: 999px;
+
+    overflow: hidden;
+}
+
+#free-shipping-bar .bar {
+
+    width: 0%;
+    height: 100%;
+
+    min-width: 6px;
+
+    transition: width .4s ease;
+
+    background: linear-gradient(
+        90deg,
+        #4CAF50,
+        #8BC34A
+    );
+}
+
+#free-shipping-bar .bar.complete {
+
+    background: linear-gradient(
+        90deg,
+        #43A047,
+        #2E7D32
+    );
+}
+
+/* =========================================================
+   UPSELL WRAPPER
+========================================================= */
+
+#free-shipping-bar .upsells-wrapper {
+
+    width: 100%;
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 16px;
+}
+
+#free-shipping-bar .upsells {
+
+    flex: 1;
+
+    display: flex;
+
+    gap: 14px;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   ARROWS
+========================================================= */
+
+#free-shipping-bar .upsells-arrow {
+
+    width: 42px;
+    height: 42px;
+
+    border: 0;
+
+    border-radius: 999px;
+
+    background: rgba(255,255,255,.12);
+
+    color: #fff;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+#free-shipping-bar .upsell {
+
+    flex: 0 0 calc((100% - 28px) / 3);
+
+    min-width: 0;
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,.08);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    backdrop-filter: blur(8px);
+}
+
+#free-shipping-bar .upsell img {
+
+    width: 52px;
+    height: 52px;
+
+    object-fit: cover;
+
+    border-radius: 999px;
+
+    background: #fff;
+
+    flex-shrink: 0;
+}
+
+#free-shipping-bar .upsell-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+#free-shipping-bar .upsell-title {
+
+    color: #fff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.25;
+    min-height: 32.5px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+#free-shipping-bar .upsell-price {
+
+    margin-top: 4px;
+
+    color: rgba(255,255,255,.75);
+
+    font-size: 12px;
+}
+
+#free-shipping-bar .upsell-btn {
+
+    border: 0;
+
+    border-radius: 999px;
+
+    padding: 9px 14px;
+
+    background: linear-gradient(
+        135deg,
+        #4CAF50,
+        #66BB6A
+    );
+
+    color: #fff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    /* =========================================
+       SIDEBAR CART
+    ========================================= */
+
+    #sidebar-cart,
+    #sidebar-cart.is-open {
+
+        z-index: 4000 !important;
+    }
+
+    .cart-overlay.show-overlay {
+
+        z-index: 3999 !important;
+    }
+
+    /* =========================================
+       MOBILE MENU
+    ========================================= */
+
+    .offcanvas-menu,
+    .offcanvas-menu-wrap,
+    .sydney-offcanvas-menu,
+    .mobile-menu-container {
+
+        z-index: 3000 !important;
+    }
+
+    /* =========================================
+       FREE SHIPPING BAR
+    ========================================= */
+
+    #free-shipping-bar {
+
+        padding: 10px 12px;
+    }
+
+    #free-shipping-bar .msg {
+
+        font-size: clamp(12px, 3.3vw, 17px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* =========================================
+       MOBILE UPSELLS
+    ========================================= */
+
+    #free-shipping-bar .upsells-arrow {
+
+        display: none;
+    }
+
+    #free-shipping-bar .upsells {
+
+        width: 100%;
+
+        display: flex !important;
+
+        flex-wrap: nowrap !important;
+
+        overflow-x: auto !important;
+
+        overflow-y: hidden !important;
+
+        gap: 12px;
+
+        margin-top: 16px;
+
+        padding-bottom: 4px;
+
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: none;
+
+        scroll-snap-type: x mandatory;
+    }
+
+    #free-shipping-bar .upsells::-webkit-scrollbar {
+
+        display: none;
+    }
+
+    #free-shipping-bar .upsell {
+
+        width: 100%;
+
+        min-width: 100%;
+
+        max-width: 100%;
+
+        flex: 0 0 auto;
+
+        scroll-snap-align: center;
+    }
+}
+
+</style>
+	
+<script>
+
 (function(){
 
 const DEBUG = !!(window.fsb_ajax && window.fsb_ajax.debug);
@@ -271,16 +770,7 @@ function isCartVisiblyEmpty() {
 
 function getBlocksCartData() {
 
-    /*
-     * WooCommerce Blocks exposes its cart store through wc.wcBlocksData.
-     * Keep this check defensive so classic checkout/cart pages never throw.
-     */
-
     if (
-        !window.wc
-        ||
-        !window.wc.wcBlocksData
-        ||
         !window.wp
         ||
         !wp.data
@@ -628,8 +1118,6 @@ function setCartCounterValue(count) {
 function syncSydneyCartCounter() {
 
     if (
-        !window.wc ||
-        !window.wc.wcBlocksData ||
         !window.wp ||
         !wp.data
     ) {
@@ -794,10 +1282,6 @@ function initBar() {
                 try {
 
                     hasStore = !!(
-                        window.wc
-                        &&
-                        window.wc.wcBlocksData
-                        &&
                         window.wp
                         &&
                         wp.data
@@ -822,7 +1306,42 @@ function initBar() {
             }, 200);
     } // END function whenCartStoreReady()
 
-    function showBar(message, percent, upsells = [], showProgress = true) {
+    function isMobileProgressText() {
+
+        return window.matchMedia(
+            '(max-width: 640px)'
+        ).matches;
+    } // END function isMobileProgressText()
+
+    function fitProgressMessage(messageElement) {
+
+        if (
+            !messageElement
+            ||
+            messageElement.style.display === 'none'
+        ) {
+            return;
+        } // END if
+
+        messageElement.style.fontSize = '';
+
+        let currentSize =
+            parseFloat(
+                window.getComputedStyle(messageElement).fontSize
+            ) || 16;
+
+        while (
+            messageElement.scrollWidth > messageElement.clientWidth
+            &&
+            currentSize > 10
+        ) {
+            currentSize -= 0.5;
+            messageElement.style.fontSize =
+                currentSize + 'px';
+        } // END while
+    } // END function fitProgressMessage()
+
+    function showBar(message, percent, upsells = [], showProgress = true, mobileMessage = '') {
 
         let bar =
             document.getElementById(
@@ -856,7 +1375,10 @@ bar.innerHTML = `
         <button
             class="upsells-arrow prev"
             type="button"
-            aria-label="${escapeHtml(fsb_ajax.i18n.prev)}"
+            aria-label="<?php echo esc_attr__(
+    'Previous',
+    'free_shipment_progressbar'
+); ?>"
         >
             ‹
         </button>
@@ -866,7 +1388,10 @@ bar.innerHTML = `
         <button
             class="upsells-arrow next"
             type="button"
-            aria-label="${escapeHtml(fsb_ajax.i18n.next)}"
+            aria-label="<?php echo esc_attr__(
+    'Next',
+    'free_shipment_progressbar'
+); ?>"
         >
             ›
         </button>
@@ -902,16 +1427,29 @@ function updateBarHeight() {
      * Daarna pas de hoogte wordt gemeten
      */
 	
-    requestAnimationFrame(function(){
-
-        requestAnimationFrame(function(){
+    function measureHeight() {
 
             const height =
-                bar.getBoundingClientRect().height;
+                Math.ceil(
+                    bar.getBoundingClientRect().height
+                );
 
             document.documentElement.style.setProperty(
                 '--fsb-height',
                 height + 'px'
+            );
+
+    } // END function measureHeight()
+
+    requestAnimationFrame(function(){
+
+        requestAnimationFrame(function(){
+
+            measureHeight();
+
+            setTimeout(
+                measureHeight,
+                120
             );
 
         }); // END requestAnimationFrame()
@@ -930,10 +1468,23 @@ updateBarHeight();
             bar.querySelector('.msg');
 
         msg.textContent =
-            message || 'Berekenen';
+            (
+                isMobileProgressText()
+                &&
+                mobileMessage
+            )
+                ? mobileMessage
+                : (message || 'Berekenen');
 
         msg.style.display =
             showProgress ? '' : 'none';
+
+        requestAnimationFrame(function(){
+
+            fitProgressMessage(msg);
+            updateBarHeight();
+
+        }); // END requestAnimationFrame()
 
         /*
          * Progress
@@ -1046,6 +1597,15 @@ updateBarHeight();
 const nextButton =
     bar.querySelector('.upsells-arrow.next');
 
+const carouselInterval =
+    Math.max(
+        0,
+        parseInt(
+            fsb_ajax.carousel_interval || 0,
+            10
+        ) || 0
+    );
+
 function updateSlider() {
 
     const cards =
@@ -1066,6 +1626,12 @@ function updateSlider() {
             card.style.display = 'none';
         } // END else
     });
+
+    requestAnimationFrame(function(){
+
+        updateBarHeight();
+
+    }); // END requestAnimationFrame()
 } // END function updateSlider()
 
 /*
@@ -1078,7 +1644,15 @@ if (
 
     updateSlider();
 
-    prevButton.onclick = function() {
+    if (
+        window.free_shipment_progressbarFsbCarouselTimer
+    ) {
+        clearInterval(
+            window.free_shipment_progressbarFsbCarouselTimer
+        );
+    } // END if
+
+    function showPreviousUpsells() {
 
         currentIndex = Math.max(
             0,
@@ -1086,9 +1660,9 @@ if (
         );
 
         updateSlider();
-    };
+    } // END function showPreviousUpsells()
 
-    nextButton.onclick = function() {
+    function showNextUpsells() {
 
         const maxIndex =
             Math.max(
@@ -1096,13 +1670,37 @@ if (
                 upsells.length - 3
             );
 
-        currentIndex = Math.min(
-            maxIndex,
-            currentIndex + 1
-        );
+        if (
+            maxIndex <= 0
+        ) {
+            return;
+        } // END if
+
+        currentIndex =
+            currentIndex >= maxIndex
+                ? 0
+                : currentIndex + 1;
 
         updateSlider();
-    };
+    } // END function showNextUpsells()
+
+    prevButton.onclick =
+        showPreviousUpsells;
+
+    nextButton.onclick =
+        showNextUpsells;
+
+    if (
+        carouselInterval > 0
+        &&
+        upsells.length > 3
+    ) {
+        window.free_shipment_progressbarFsbCarouselTimer =
+            setInterval(
+                showNextUpsells,
+                carouselInterval * 1000
+            );
+    } // END if
 
 } else {
 
@@ -1577,6 +2175,21 @@ if (DEBUG) {
         data.address_source
     );
 
+    console.log(
+        'ELIGIBLE CART COUNT:',
+        data.eligible_cart_count
+    );
+
+    console.log(
+        'EXCLUDED GIFTCARD COUNT:',
+        data.excluded_giftcard_count
+    );
+
+    console.log(
+        'EXCLUDED GIFTCARD TOTAL:',
+        data.excluded_giftcard_total
+    );
+
     console.groupEnd();
 	} // END if
 
@@ -1607,7 +2220,8 @@ showBar(
     data.message,
     data.percent,
     data.upsells || [],
-    data.show_progress !== false
+    data.show_progress !== false,
+    data.mobile_message || ''
 );
         })
 
@@ -2311,3 +2925,14 @@ if (
 } // END else
 
 })();
+
+</script>
+
+<?php
+});
+
+
+/* =========================================================
+ * AJAX HANDLER
+========================================================= */
+

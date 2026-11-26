@@ -1,0 +1,429 @@
+{
+  "captured_at": "2026-11-26T21:20:30Z",
+  "plugin_version": "2.1.3",
+  "site": "https://www.test-tokolariso.eu/larisotestomgeving",
+  "method": "Store API cart add/remove + admin-ajax get_free_shipping_progress (use_customer_address=0), logged in as admin",
+  "note": "Upsells are randomised per call; only counts recorded. store_api_rates reflect the logged-in admin's own customer address (zone Vijfhuizen), NOT the NL/BE/DE test addresses. Not yet covered: giftcards (wxgiftcard needs amount+recipient), WPC giftcards, Blocks/classic UI, mobile, language switch.",
+  "scenarios": {
+    "S1_below": {
+      "items": [
+        [
+          16381,
+          1
+        ]
+      ],
+      "cart_total": "755",
+      "store_api_rates": [
+        [
+          "wbsng:21:d686fef9_voor_vijfhuizen_en_omstreken",
+          "638",
+          "57",
+          true
+        ],
+        [
+          "service_point_v2_shipping_method:39",
+          "638",
+          "57",
+          false
+        ],
+        [
+          "pickup_location:0",
+          "0",
+          "0",
+          false
+        ]
+      ],
+      "NL": {
+        "address": {
+          "city": "",
+          "country": "NL",
+          "postcode": "1012AB"
+        },
+        "address_source": "ajax",
+        "cart_count": 1,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 1,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "Voeg € 64,40 toe voor gratis verzending en bespaar € 6,95 🚚",
+        "minimum": 65,
+        "percent": 1,
+        "remaining": 64.39954128,
+        "show": true,
+        "show_progress": true,
+        "total": 0.6004587200000001,
+        "upsell_count": 15,
+        "mobile_message": "Nog € 64,40 te gaan voor gratis verzending. Bespaar € 6,95",
+        "shipping_saving": 6.95
+      },
+      "BE": {
+        "address": {
+          "city": "",
+          "country": "BE",
+          "postcode": "1000"
+        },
+        "address_source": "ajax",
+        "cart_count": 1,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 1,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 0.6004587200000001,
+        "upsell_count": 15
+      },
+      "DE": {
+        "address": {
+          "city": "",
+          "country": "DE",
+          "postcode": "10115"
+        },
+        "address_source": "ajax",
+        "cart_count": 1,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 1,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 0.6004587200000001,
+        "upsell_count": 15
+      }
+    },
+    "S2b_just_below": {
+      "items": [
+        [
+          34981,
+          1
+        ],
+        [
+          28058,
+          3
+        ]
+      ],
+      "cart_total": "5275",
+      "cart_items_total": "4840",
+      "cart_items_tax": "435",
+      "cart_shipping": "0",
+      "cart_shipping_tax": "0",
+      "store_api_rates": [
+        [
+          "wbsng:21:d686fef9_voor_vijfhuizen_en_omstreken",
+          "0",
+          "0",
+          true
+        ],
+        [
+          "service_point_v2_shipping_method:39",
+          "0",
+          "0",
+          false
+        ],
+        [
+          "pickup_location:0",
+          "0",
+          "0",
+          false
+        ]
+      ],
+      "NL": {
+        "address": {
+          "city": "",
+          "country": "NL",
+          "postcode": "1012AB"
+        },
+        "address_source": "ajax",
+        "cart_count": 4,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 4,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "Voeg € 12,26 toe voor gratis verzending en bespaar € 6,95 🚚",
+        "minimum": 65,
+        "percent": 81,
+        "remaining": 12.255504590000001,
+        "show": true,
+        "show_progress": true,
+        "total": 52.74449541,
+        "upsell_count": 15,
+        "mobile_message": "Nog € 12,26 te gaan voor gratis verzending. Bespaar € 6,95",
+        "shipping_saving": 6.95
+      },
+      "BE": {
+        "address": {
+          "city": "",
+          "country": "BE",
+          "postcode": "1000"
+        },
+        "address_source": "ajax",
+        "cart_count": 4,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 4,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 52.74449541,
+        "upsell_count": 15
+      },
+      "DE": {
+        "address": {
+          "city": "",
+          "country": "DE",
+          "postcode": "10115"
+        },
+        "address_source": "ajax",
+        "cart_count": 4,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 4,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 52.74449541,
+        "upsell_count": 15
+      }
+    },
+    "S2_exact_65": {
+      "items": [
+        [
+          34981,
+          1
+        ],
+        [
+          28058,
+          4
+        ]
+      ],
+      "cart_total": "6500",
+      "cart_items_total": "5963",
+      "cart_items_tax": "537",
+      "cart_shipping": "0",
+      "cart_shipping_tax": "0",
+      "store_api_rates": [
+        [
+          "wbsng:21:d686fef9_voor_vijfhuizen_en_omstreken",
+          "0",
+          "0",
+          true
+        ],
+        [
+          "service_point_v2_shipping_method:39",
+          "0",
+          "0",
+          false
+        ],
+        [
+          "pickup_location:0",
+          "0",
+          "0",
+          false
+        ]
+      ],
+      "NL": {
+        "address": {
+          "city": "",
+          "country": "NL",
+          "postcode": "1012AB"
+        },
+        "address_source": "ajax",
+        "cart_count": 5,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 5,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "You have free shipping 🎉",
+        "minimum": 65,
+        "percent": 100,
+        "remaining": 0,
+        "show": true,
+        "show_progress": true,
+        "total": 65.00302752,
+        "upsell_count": 15,
+        "mobile_message": "You have free shipping 🎉",
+        "shipping_saving": 0
+      },
+      "BE": {
+        "address": {
+          "city": "",
+          "country": "BE",
+          "postcode": "1000"
+        },
+        "address_source": "ajax",
+        "cart_count": 5,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 5,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 65.00302752,
+        "upsell_count": 15
+      },
+      "DE": {
+        "address": {
+          "city": "",
+          "country": "DE",
+          "postcode": "10115"
+        },
+        "address_source": "ajax",
+        "cart_count": 5,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 5,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 65.00302752,
+        "upsell_count": 15
+      }
+    },
+    "S3_above_65_60": {
+      "items": [
+        [
+          34981,
+          1
+        ],
+        [
+          28058,
+          4
+        ],
+        [
+          16381,
+          1
+        ]
+      ],
+      "cart_total": "6560",
+      "cart_items_total": "6018",
+      "cart_items_tax": "542",
+      "cart_shipping": "0",
+      "cart_shipping_tax": "0",
+      "store_api_rates": [
+        [
+          "wbsng:21:d686fef9_voor_vijfhuizen_en_omstreken",
+          "0",
+          "0",
+          true
+        ],
+        [
+          "service_point_v2_shipping_method:39",
+          "0",
+          "0",
+          false
+        ],
+        [
+          "pickup_location:0",
+          "0",
+          "0",
+          false
+        ]
+      ],
+      "NL": {
+        "address": {
+          "city": "",
+          "country": "NL",
+          "postcode": "1012AB"
+        },
+        "address_source": "ajax",
+        "cart_count": 6,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 6,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "You have free shipping 🎉",
+        "minimum": 65,
+        "percent": 100,
+        "remaining": 0,
+        "show": true,
+        "show_progress": true,
+        "total": 65.60348624000001,
+        "upsell_count": 15,
+        "mobile_message": "You have free shipping 🎉",
+        "shipping_saving": 0
+      },
+      "BE": {
+        "address": {
+          "city": "",
+          "country": "BE",
+          "postcode": "1000"
+        },
+        "address_source": "ajax",
+        "cart_count": 6,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 6,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 65.60348624000001,
+        "upsell_count": 15
+      },
+      "DE": {
+        "address": {
+          "city": "",
+          "country": "DE",
+          "postcode": "10115"
+        },
+        "address_source": "ajax",
+        "cart_count": 6,
+        "debug_excluded_cart_items": [],
+        "eligible_cart_count": 6,
+        "excluded_giftcard_count": 0,
+        "excluded_giftcard_total": 0,
+        "has_only_giftcards": false,
+        "message": "",
+        "minimum": 0,
+        "percent": 0,
+        "remaining": 0,
+        "show": true,
+        "show_progress": false,
+        "total": 65.60348624000001,
+        "upsell_count": 15
+      }
+    }
+  },
+  "confirmed_by_owner": {
+    "BE_DE_no_free_shipping": "Belgium and Germany have no free shipping; minimum 0 and no progress message is expected (confirmed 2026-11-26).",
+    "BE_DE_carousel_only": "For BE/DE the bar returns show=true with upsells but no progress; showing only the product carousel is intended (confirmed 2026-11-26)."
+  }
+}

@@ -2,7 +2,44 @@
 
 Technical documentation for the WooCommerce plugin **Free Shipping and Progressbar PRO**.
 
-Current plugin version: `2.1.3`
+Current plugin version: `2.2.1`
+
+## Maintenance Release 2.2.1
+
+Cleanup release on top of 2.2.0. Runtime code, hooks, options, AJAX responses and
+frontend output are unchanged.
+
+- Removed the unused historical files in `assets/js/`. They were never enqueued;
+  the active frontend is the inline code in `includes/frontend/`.
+- Replaced the byte-for-byte source reconstruction test (`tests/source-integrity.php`
+  and `tests/fixtures/source-2.1.3.json`) with `tests/structure-check.php`, so
+  module code can be refactored in later releases while behavior stays guarded by
+  `tests/architecture-regression.php`.
+
+## Maintenance Release 2.2.0
+
+This release separates the existing runtime into responsibility-based PHP modules.
+The public function names, hook order, option formats, shipping calculations, AJAX
+responses and active inline frontend implementation are preserved. No migration
+is required. `includes/free-shipping-bar.php` remains the compatibility entry point.
+
+See `ARCHITECTURE.md` for module ownership, risks and the phased roadmap, and
+`CONTRACT.md` for the external contracts and compatibility matrix. Earlier file
+structure descriptions below describe the legacy layout; the compatibility entry
+point now loads the modules listed in `ARCHITECTURE.md`.
+
+Run the new tests without WordPress or WP-CLI:
+
+```bash
+php tests/structure-check.php
+php tests/architecture-regression.php
+php tests/pro-rata-shipping-vat-test.php
+```
+
+The regression suite exercises real plugin functions with deterministic WordPress
+and WooCommerce test doubles against a captured pre-refactor 2.1.3 fixture. It does
+not certify the behavior of real third-party plugins. The existing authenticated
+browser diagnostic script is retained unchanged for staging verification.
 
 ## Purpose
 
@@ -91,12 +128,6 @@ includes/admin/settings.php
 ```
 
 Renders and saves the admin settings page. It handles upsell rules, product/category selectors, product search AJAX, import/export, debug mode, WPML source language setting, and carousel autoplay interval.
-
-```text
-assets/js/
-```
-
-Historical asset files from the external JavaScript refactor. The stable frontend implementation currently lives inline in `includes/free-shipping-bar.php`.
 
 ```text
 technical.md
@@ -432,6 +463,21 @@ free-shipping-and-progressbar-pro/
 Do not include historical zip files inside the installable zip.
 
 ## Changelog
+
+### 2.2.1 - 2026-11-26
+
+- Removed unused historical frontend files `assets/js/free-shipping-bar.js` and `assets/js/subtotals.js` (never enqueued).
+- Replaced `tests/source-integrity.php` and its source fixture with `tests/structure-check.php` (bootstrap entry points, module registration order, required files, referenced assets).
+- No runtime, hook, option or output changes. Verified on staging: 2.2.0 matches the 2.1.3 baseline (see `staging-tests/` in the repository).
+
+### 2.2.0 - 2026-11-11
+
+- Split the legacy runtime into 14 responsibility-based PHP modules while retaining the original compatibility entry point and global function interfaces.
+- Preserved shipping thresholds, giftcard exclusions, upsell selection, AJAX and Store API behavior, hook registration order, settings and frontend output.
+- Added CLI-only characterization tests using real plugin functions and a captured 2.1.3 behavior baseline.
+- Added source reconstruction checks to verify unchanged runtime logic, admin code and historical frontend assets.
+- Documented external contracts, integration verification status, module ownership, regression risks and the phased architecture roadmap.
+- Kept the stable inline frontend active; no asset-loading or settings migration is introduced.
 
 ### 2.1.3 - 2026-09-11
 

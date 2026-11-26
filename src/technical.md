@@ -1,16 +1,22 @@
 # Technical Notes
 
-Current plugin version: `2.1.3`
+Current plugin version: `2.2.1`
 
 ## Architecture
 
 `free-shipping-and-progressbar-pro.php` bootstraps the plugin after WooCommerce is available and loads the admin and frontend modules.
 
-`includes/free-shipping-bar.php` contains the frontend bar, AJAX progress endpoint, upsell selection, WooCommerce shipping-rate filters, Store API shipping-rate filter, and giftcard exclusion helpers.
+`includes/free-shipping-bar.php` is the compatibility loader for the 14 runtime modules documented in `ARCHITECTURE.md`. It loads them in their original sequence. Public functions, callbacks and active frontend output are unchanged.
 
 `includes/admin/settings.php` contains the WooCommerce admin settings page, upsell rule editor, admin product search endpoint, WPML-aware product lookups, and debug settings.
 
-The stable frontend implementation currently lives inline in `includes/free-shipping-bar.php`. The files in `assets/js/` are retained as historical/refactor assets.
+The stable frontend implementation remains inline, now in `includes/frontend/`. The unused historical files in `assets/js/` were removed in 2.2.1. The historical behavior and integration notes below still apply. See `CONTRACT.md` for the current contract inventory and verification matrix.
+
+## Architecture Regression Tests (2.2.0, updated 2.2.1)
+
+Run `php tests/structure-check.php` and `php tests/architecture-regression.php` without WordPress or WP-CLI. The first checks bootstrap entry points, the module registration order, required files and referenced assets (it replaced the 2.2.0 byte-for-byte source reconstruction in 2.2.1). The second loads the actual plugin with test doubles and compares behavior against the captured 2.1.3 fixture, including shipping, VAT, giftcards, upsells, WPML helpers, AJAX and rendered footer hashes.
+
+These tests characterize existing behavior, including intentional compatibility quirks; they do not assert that third-party integrations are correct on every installed version. Real WordPress, WooCommerce, Blocks, WPML, Sydney and WBSNG staging checks remain necessary. Existing diagnostic and standalone VAT scripts are retained unchanged.
 
 ## Free Shipping Basis
 
@@ -167,7 +173,6 @@ The uploadable zip must contain the plugin folder:
 
 ```text
 free-shipping-and-progressbar-pro/
-    assets/
     includes/
     tests/
     free-shipping-and-progressbar-pro.php

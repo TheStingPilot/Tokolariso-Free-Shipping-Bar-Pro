@@ -1,19 +1,27 @@
+<?php
+add_action('wp_footer', function () {
+
+    $free_shipment_progressbar_footer_totals = function_exists('free_shipment_progressbar_get_shipping_eligible_cart_totals')
+        && function_exists('WC')
+        && WC()->cart
+        ? free_shipment_progressbar_get_shipping_eligible_cart_totals()
+        : [];
+?>
+<script>
+
+window.free_shipment_progressbarExcludedGiftcardTotal =
+    Number(
+        window.free_shipment_progressbarExcludedGiftcardTotal
+        || <?php echo wp_json_encode((float) ($free_shipment_progressbar_footer_totals['excluded_giftcard_total'] ?? 0)); ?>
+    );
+
 const DEBUG = false;
 	
 (function(){
 
 function getBlocksCartData(){
 
-    /*
-     * The subtotal shim is only needed for WooCommerce Blocks.
-     * Classic WooCommerce pages fall back gracefully by returning null.
-     */
-
     if (
-        !window.wc
-        ||
-        !window.wc.wcBlocksData
-        ||
         !window.wp
         ||
         !wp.data
@@ -770,3 +778,6 @@ window.addEventListener(
 ); /* END window.addEventListener() */
 
 })();
+</script>
+<?php
+}, 999999);
