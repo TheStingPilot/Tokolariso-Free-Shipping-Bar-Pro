@@ -80,7 +80,8 @@ foreach ($php_files as $file) {
         continue;
     }
     $content = fsb_structure_read($file->getPathname());
-    if (preg_match_all("~FREE_SHIPMENT_PROGRESSBAR_URL\\s*\\.\\s*'([^']+)'~", $content, $assets)) {
+    if (preg_match_all("~FREE_SHIPMENT_PROGRESSBAR_URL\\s*\\.\\s*'([^']+)'|'(assets/[^']+)'~", $content, $assets)) {
+        $assets[1] = array_filter(array_merge($assets[1], $assets[2]));
         foreach ($assets[1] as $asset) {
             if (!is_file($root . '/' . ltrim($asset, '/'))) {
                 $errors[] = 'Referenced asset missing: ' . $asset . ' (in ' . substr($file->getPathname(), strlen($root) + 1) . ')';

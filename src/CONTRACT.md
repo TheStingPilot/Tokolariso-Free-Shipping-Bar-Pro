@@ -1,6 +1,6 @@
 # External Contracts
 
-Contract baseline: production source 2.1.3, retained by 2.2.0 and 2.2.1.
+Contract baseline: production source 2.1.3, retained by 2.2.0, 2.2.1 and 2.3.0.
 This document records observed behavior, including compatibility quirks; it is
 not a claim of exhaustive third-party certification. Changes require explicit
 review, characterization tests and release notes.
@@ -32,7 +32,7 @@ Registration order is captured in the behavior fixture.
 | `wp_enqueue_scripts` | `add_missing_blocks_dependencies` | 100 / 1 |
 | `woocommerce_cart_shipping_packages` | `adjust_shipping_package_contents_cost` | 9999 / 1 |
 | `woocommerce_package_rates` | `force_wbsng_free_shipping` | 9999 / 2 |
-| `wp_footer` | Bar closure | 10 / 1 |
+| `wp_footer` | Bar closure (since 2.3.0 enqueues the bar assets instead of printing them inline) | 10 / 1 |
 | `wp_ajax_get_free_shipping_progress` | `get_free_shipping_progress` | 10 / 1 |
 | `wp_ajax_nopriv_get_free_shipping_progress` | `get_free_shipping_progress` | 10 / 1 |
 | `wp_ajax_free_shipment_progressbar_add_upsell_to_cart` | `add_upsell_to_cart` | 10 / 1 |
@@ -195,6 +195,14 @@ implementation state: `free_shipment_progressbarLastProgressData`,
 `free_shipment_progressbarLastCartDomSignature`,
 `free_shipment_progressbarSubtotalTimer`, `fsbStoreTimer`, `fsbTimer`.
 Do not expose scoped helper functions as new globals.
+
+Since 2.3.0 the bar is delivered as style handle `free-shipment-progressbar-bar` and
+footer script handles `free-shipment-progressbar-bar-core`, `-address-storage`,
+`-cart-state`, `-checkout-address`, `-sydney-counter`, `-bar` (each depending on the
+previous one). `window.free_shipment_progressbar_bar` exists only while these files
+load and is deleted by the last one. `window.free_shipment_progressbar_bar_labels`
+(`previous`, `next`) is new public read-only data. Optimisation plugins that
+combine, reorder or defer scripts must keep this order.
 
 Custom event: `free_shipment_progressbar_progress_data`, dispatched on `document`
 with the entire progress response in `detail`.

@@ -81,6 +81,56 @@ function plugin_dir_path($file) { return dirname($file) . '/'; }
 function plugin_dir_url($file) { return '/wp-content/plugins/free-shipping-and-progressbar-pro/'; }
 function wp_json_encode($value, $flags = 0) { return json_encode($value, $flags); }
 function wp_script_is($handle, $state) { return false; }
+$enqueued = ['styles' => [], 'scripts' => [], 'inline' => []];
+function wp_enqueue_style($handle, $src = '', $deps = [], $ver = false, $media = 'all') {
+    $GLOBALS['enqueued']['styles'][$handle] = compact('src', 'deps', 'ver');
+}
+function wp_enqueue_script($handle, $src = '', $deps = [], $ver = false, $in_footer = false) {
+    $GLOBALS['enqueued']['scripts'][$handle] = compact('src', 'deps', 'ver', 'in_footer');
+}
+function wp_add_inline_script($handle, $data, $position = 'after') {
+    $GLOBALS['enqueued']['inline'][$handle][$position][] = $data;
+}
+/**
+ * 2.3.0 moved the bar CSS/JS from an inline footer block to enqueued files.
+ * Rebuild the former inline block from those files (dropping wrapper lines
+ * marked fsb-wrapper and resolving the label placeholders) so the delivered
+ * code is still compared byte-for-byte with the 2.1.3 footer fixture.
+ */
+function fsb_inline_equivalent_of_enqueued_bar($root) {
+    $e = $GLOBALS['enqueued'];
+    if (empty($e['styles']['free-shipment-progressbar-bar'])) { return ''; }
+    $assets = free_shipment_progressbar_get_bar_assets();
+    $read = function ($rel) use ($root) { return str_replace("\r\n", "\n", file_get_contents($root . '/' . $rel)); };
+    $previous = [];
+    foreach ($assets['scripts'] as $part => $rel) {
+        $handle = 'free-shipment-progressbar-bar-' . $part;
+        $s = $e['scripts'][$handle] ?? null;
+        if (!$s || $s['deps'] !== $previous || $s['in_footer'] !== true
+            || $s['src'] !== FREE_SHIPMENT_PROGRESSBAR_URL . $rel) {
+            throw new RuntimeException('Bar script not enqueued as expected: ' . $handle);
+        }
+        $previous = [$handle];
+    }
+    if (!preg_match('/^window\.free_shipment_progressbar_bar_labels = (\{.*\});$/', $e['inline']['free-shipment-progressbar-bar-core']['before'][0] ?? '', $m)) {
+        throw new RuntimeException('Bar labels inline script missing.');
+    }
+    $labels = json_decode($m[1], true);
+    $js = '';
+    foreach ($assets['scripts'] as $rel) {
+        $content = $read($rel);
+        if (substr($content, -1) === "\n") { $content = substr($content, 0, -1); }
+        foreach (explode("\n", $content) as $line) {
+            if (substr($line, -strlen('/* fsb-wrapper */')) === '/* fsb-wrapper */') { continue; }
+            $js .= $line . "\n";
+        }
+    }
+    foreach (['previous' => 'Previous', 'next' => 'Next'] as $key => $default) {
+        $js = str_replace("\${(window.free_shipment_progressbar_bar_labels || {}).{$key} || '{$default}'}", $labels[$key], $js);
+    }
+    // Legacy inline envelope of the 2.2.x footer block.
+    return "\n<style>\n" . $read($assets['style']) . "</style>\n\t\n<script>\n" . $js . "</script>\n\n";
+}
 
 class FsbJsonResponse extends RuntimeException {
     public $data;
@@ -332,8 +382,9 @@ $observed['no_cart']['ajax'] = fsb_response('free_shipment_progressbar_get_free_
 foreach ($hooks as $index => $hook) {
     if ($hook[0] !== 'wp_footer') { continue; }
     ob_start();
+    $enqueued = ['styles' => [], 'scripts' => [], 'inline' => []];
     $hook[1]();
-    $html = str_replace("\r\n", "\n", ob_get_clean());
+    $html = str_replace("\r\n", "\n", ob_get_clean()) . fsb_inline_equivalent_of_enqueued_bar($root);
     $observed['footer'][$index] = ['bytes' => strlen($html), 'sha256' => hash('sha256', $html)];
 }
 

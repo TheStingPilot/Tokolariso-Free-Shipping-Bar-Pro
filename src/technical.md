@@ -1,6 +1,6 @@
 # Technical Notes
 
-Current plugin version: `2.2.1`
+Current plugin version: `2.3.0`
 
 ## Architecture
 
@@ -10,7 +10,7 @@ Current plugin version: `2.2.1`
 
 `includes/admin/settings.php` contains the WooCommerce admin settings page, upsell rule editor, admin product search endpoint, WPML-aware product lookups, and debug settings.
 
-The stable frontend implementation remains inline, now in `includes/frontend/`. The unused historical files in `assets/js/` were removed in 2.2.1. The historical behavior and integration notes below still apply. See `CONTRACT.md` for the current contract inventory and verification matrix.
+Since 2.3.0 the bar CSS/JS live in `assets/css/free-shipping-bar.css` and six ordered footer scripts `assets/js/free-shipping-bar-1-core.js` ... `free-shipping-bar-6-bar.js`, enqueued from the `wp_footer` callback in `includes/frontend/display.php`. The `fsb_ajax` configuration (`frontend/config.php`) and the subtotal/VAT display script (`frontend/subtotals.php`) remain inline. The unused historical files in `assets/js/` were removed in 2.2.1. The historical behavior and integration notes below still apply. See `CONTRACT.md` for the current contract inventory and verification matrix.
 
 ## Architecture Regression Tests (2.2.0, updated 2.2.1)
 
@@ -173,6 +173,9 @@ The uploadable zip must contain the plugin folder:
 
 ```text
 free-shipping-and-progressbar-pro/
+    assets/
+        css/
+        js/
     includes/
     tests/
     free-shipping-and-progressbar-pro.php

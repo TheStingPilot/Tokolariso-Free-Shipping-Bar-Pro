@@ -1,6 +1,6 @@
 # Architecture Review and Roadmap
 
-Version: 2.2.1. Reference behavior: the supplied production 2.1.3 source.
+Version: 2.3.0. Reference behavior: the supplied production 2.1.3 source.
 
 ## Release Scope
 
@@ -70,7 +70,7 @@ The compatibility loader preserves the original registration sequence.
 | `upsell/selection.php` | `prepare_upsell_product`, carousel name, `get_upsells`, fallback selection | WC owns products; plugin owns output DTO/ranking; reads rules/context/visibility/WPML | Saving settings or accepting HTTP requests |
 | `shipping/thresholds.php` | Customer address, `get_shipping_data`, `get_shipping_saving_amount` | WC owns customer, zones and calculated rates; WBSNG owns config; helpers return transient results | Hardcoded charges or AJAX serialization |
 | `shipping/rates.php` | Native eligibility, package-cost adjustment, WBSNG paid fallback, VAT helpers, Classic rate restoration/filter; Store API restoration helpers | WC owns packages/rate objects; plugin owns marker metadata; depends on cart totals, zones and WC tax APIs | Frontend VAT display or option migration |
-| `frontend/display.php` | Footer bar CSS/JS, carousel, Sydney sync, address detection, Blocks subscriptions | Browser owns DOM/storage; AJAX/Blocks own authoritative cart input | Replacing backend totals or changing contracts |
+| `frontend/display.php` + `assets/css/free-shipping-bar.css` + `assets/js/free-shipping-bar-1..6-*.js` | Enqueues the bar assets from `wp_footer` (2.3.0). The scripts hold the carousel, Sydney sync, address detection and Blocks subscriptions, in dependency order: core, address storage, cart state, checkout address, Sydney counter, bar | Browser owns DOM/storage; AJAX/Blocks own authoritative cart input | Replacing backend totals or changing contracts |
 | `http/ajax.php` | Progress and add-to-cart handlers, request validation and response shape | WC owns cart; request owns inputs; depends on existing domain/infrastructure helpers | New shipping algorithms or settings persistence |
 | `integrations/store-api.php` | Existing Store API hook and payload adaptation | WooCommerce owns payload schema; depends on shipping and cart helpers | REST routes or frontend rendering |
 | `frontend/subtotals.php` | Footer subtotal injection and display-only VAT correction | WC/third-party VAT integration owns calculations; browser owns display | Tax/price/order mutations |
@@ -195,9 +195,10 @@ wrappers until their consumers are understood.
 | 2.2.0 | Mechanical modules, contracts and characterization tests | Original runtime reconstruction, unchanged hook sequence/output, PHP lint, baseline comparisons; staging smoke test before production |
 | 2.2.1 | Remove unused historical assets; replace byte-level source guard by structure check | Structure check, behavior regression, PHP lint; staging comparison against the 2.1.3 baseline |
 | 2.2.x | Add real WP/WC integration and browser coverage, no planned behavior changes | Versioned compatibility matrix, old/new shipping and AJAX fixtures from staging, save/reset/import tests |
-| 2.3.0 | Extract giftcard/rule policies and explicit cart inputs behind existing global functions | Differential tests across supported integrations; no option migration |
+| 2.3.0 | Externalize the bar CSS/JS from `frontend/display.php` into one stylesheet and six ordered footer scripts (moved from the former 3.1.0 slot; subtotals script stays inline) | Rebuilt inline payload equals the 2.1.3 footer fixture, enqueue order/dependency test, Node load-order test, staging comparison incl. narrow viewport and console |
+| 2.4.0 | Extract giftcard/rule policies and explicit cart inputs behind existing global functions | Differential tests across supported integrations; no option migration |
 | 3.0.0 | Introduce composition root and proven services/adapters incrementally | Matching thresholds, upsell IDs/order, Store API/AJAX shapes, settings and lifecycle on real matrix |
-| 3.1.0 | Externalize active frontend assets, separately from backend changes | Rendered payload equivalence, dependency/order tests, desktop/mobile browser regression suite, cached-page nonce tests |
+| 3.1.0 | Externalize the remaining inline frontend (subtotal/VAT display, configuration), separately from backend changes | Rendered payload equivalence, dependency/order tests, desktop/mobile browser regression suite, cached-page nonce tests |
 | 3.2.0 | Remove demonstrably unreachable legacy implementation and consolidate proven duplication | Coverage and integration evidence show no consumers; retain public wrappers/contracts |
 
 Each phase must be independently releasable and reversible by reinstalling the

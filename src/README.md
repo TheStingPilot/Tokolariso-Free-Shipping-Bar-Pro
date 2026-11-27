@@ -2,7 +2,30 @@
 
 Technical documentation for the WooCommerce plugin **Free Shipping and Progressbar PRO**.
 
-Current plugin version: `2.2.1`
+Current plugin version: `2.3.0`
+
+## Release 2.3.0
+
+The bar CSS and JavaScript are no longer printed inline by `includes/frontend/display.php`
+(2,938 lines, now 93). They are enqueued as one stylesheet and six scripts, loaded in
+the footer in this order (each script depends on the previous one):
+
+- `assets/css/free-shipping-bar.css` (handle `free-shipment-progressbar-bar`)
+- `assets/js/free-shipping-bar-1-core.js`: debug flag, logging, HTML/image escaping, hiding the bar
+- `assets/js/free-shipping-bar-2-address-storage.js`: per-visitor cart address in sessionStorage
+- `assets/js/free-shipping-bar-3-cart-state.js`: cart item counts and Blocks cart data
+- `assets/js/free-shipping-bar-4-checkout-address.js`: address from the Blocks store or checkout fields
+- `assets/js/free-shipping-bar-5-sydney-counter.js`: Sydney cart counter synchronisation
+- `assets/js/free-shipping-bar-6-bar.js`: bar, upsell carousel, AJAX loading, cart/checkout observers
+
+The code itself is unchanged: concatenating the files (without the lines marked
+`/* fsb-wrapper */`) reproduces the 2.1.3 inline block byte for byte, which
+`tests/architecture-regression.php` checks against the 2.1.3 footer fixture.
+The wrapper lines pass helper functions between the files through a temporary
+`window.free_shipment_progressbar_bar` object that the last script deletes again.
+The translated arrow labels are passed in `window.free_shipment_progressbar_bar_labels`.
+Files are versioned by modification time for cache busting. The subtotal/VAT display
+script (`includes/frontend/subtotals.php`) and the `fsb_ajax` configuration remain inline.
 
 ## Maintenance Release 2.2.1
 
@@ -463,6 +486,15 @@ free-shipping-and-progressbar-pro/
 Do not include historical zip files inside the installable zip.
 
 ## Changelog
+
+### 2.3.0 - 2026-11-27
+
+- Moved the inline bar CSS from `includes/frontend/display.php` to `assets/css/free-shipping-bar.css`.
+- Moved the inline bar JavaScript to six ordered footer scripts in `assets/js/` (core, address storage, cart state, checkout address, Sydney counter, bar).
+- Added `free_shipment_progressbar_get_bar_assets()`, `free_shipment_progressbar_bar_asset_version()` and `free_shipment_progressbar_enqueue_bar_assets()`.
+- Arrow labels are passed via `window.free_shipment_progressbar_bar_labels` instead of PHP inside the script.
+- Regression test now rebuilds the former inline block from the files and compares it with the 2.1.3 footer fixture; structure check also verifies `assets/...` paths.
+- No changes to shipping, AJAX, hooks, options or the subtotal/VAT script.
 
 ### 2.2.1 - 2026-11-26
 
