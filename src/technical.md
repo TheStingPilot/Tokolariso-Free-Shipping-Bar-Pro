@@ -1,12 +1,61 @@
 # Technical Notes
 
-Current plugin version: `2.3.0`
+Current plugin version: `2.4.1`
+
+## Central Progress Scheduler (2.4.1)
+
+`assets/js/free-shipping-bar-6-bar.js` routes every progress trigger through
+`scheduleBarUpdate(reason, delay)`. A single timer coalesces events. `loadBar(state)`
+is now private transport called only by this scheduler; the unused `force` flag
+and unconditional `pendingLoad` retry are removed. A canonical state signature
+includes line identity/variation/quantity/prices/totals/data/extensions, coupons,
+Blocks addresses/rates/totals, Classic row identity/text/quantities/totals,
+cart-hash cookie, selected shipping fields, pickup, language and resolved AJAX
+address/account-address mode. Unchanged successful state does not refetch.
+
+Store subscriptions compare full signatures rather than totals alone. Mutation
+triggers now use the same scheduler, as do the merged WooCommerce events, upsell
+success, shipping switches and address input/change/blur. Default debounce is
+300 ms, cart DOM 400 ms, upsell 500 ms and address 1200 ms. One request can run
+per initialized instance; after completion changed state gets re-evaluated, and
+stale responses do not update globals, emit progress events or render the bar.
+Pickup hides the bar and invalidates the last successful signature so returning
+to delivery refreshes. Errors do not cause unconditional retries.
+
+Initial loading and the existing startup Store API invalidation are retained.
+No backend endpoint, options or calculation changes. This is observation-based
+deduplication, not cross-tab coordination, bot protection or caching of server
+changes invisible to the browser. Third-party integrations need staging coverage.
+`node tests/js-scheduler.js` exercises the real script with deterministic clocks
+and mocked HTTP. The bar output hash intentionally uses `frontend-2.4.1.json`;
+backend and other footer observations still use `behavior-2.1.3.json` unchanged.
+
+## Crawler Asset Loading (2.4.0)
+
+The first operation in `free_shipment_progressbar_enqueue_bar_assets()` reads
+`$_SERVER['HTTP_USER_AGENT'] ?? ''` and returns for a case-insensitive match of
+`/bot|spider|crawl|bingbot|googlebot|applebot|baiduspider|adsbot/i`. This runs before
+the asset manifest lookup, stylesheet enqueue, six script enqueues and inline
+arrow labels. The existing footer callback, hooks and script dependencies remain.
+
+Nonmatching, empty and missing agents follow the unchanged asset path. The
+separate footer config and subtotal/VAT script are unaffected. Backend AJAX,
+shipping, WPML synchronization, sessions, options and response schemas are not
+modified. This does not prevent direct AJAX calls or spoofed browser agents.
+Broad substring matching can exclude unusual legitimate agents. Cached HTML can
+bypass this PHP decision: purge existing page caches and verify bot/browser
+cache separation on staging. This release adds no cache variation logic.
+
+`tests/asset-order.php` tests 13 supplied user-agents plus a missing header against
+the real enqueue function and asserts exact equality of normal enqueue arguments.
+Matching agents must enqueue no styles, scripts or arrow-label snippets. These
+are local test-double checks, not live crawler/browser or hosting-cache certification.
 
 ## Architecture
 
 `free-shipping-and-progressbar-pro.php` bootstraps the plugin after WooCommerce is available and loads the admin and frontend modules.
 
-`includes/free-shipping-bar.php` is the compatibility loader for the 14 runtime modules documented in `ARCHITECTURE.md`. It loads them in their original sequence. Public functions, callbacks and active frontend output are unchanged.
+`includes/free-shipping-bar.php` is the compatibility loader for the 14 runtime modules documented in `ARCHITECTURE.md`. It loads them in their original sequence. Public functions and callbacks are retained; 2.4.0 intentionally changes bar asset output for matching crawler user-agents only.
 
 `includes/admin/settings.php` contains the WooCommerce admin settings page, upsell rule editor, admin product search endpoint, WPML-aware product lookups, and debug settings.
 
@@ -15,6 +64,8 @@ Since 2.3.0 the bar CSS/JS live in `assets/css/free-shipping-bar.css` and six or
 ## Architecture Regression Tests (2.2.0, updated 2.2.1)
 
 Run `php tests/structure-check.php` and `php tests/architecture-regression.php` without WordPress or WP-CLI. The first checks bootstrap entry points, the module registration order, required files and referenced assets (it replaced the 2.2.0 byte-for-byte source reconstruction in 2.2.1). The second loads the actual plugin with test doubles and compares behavior against the captured 2.1.3 fixture, including shipping, VAT, giftcards, upsells, WPML helpers, AJAX and rendered footer hashes.
+
+Since 2.3.1 also run `php tests/asset-order.php` (asset order, dependency chain, helper flow between scripts), `php tests/negative-checks.php` (deliberate defects must make the tests fail) and optionally `node tests/js-load-order.js`. Scripts 4-6 contain a load-time self-check that logs `[Free Shipping Bar] ... did not start. Missing helpers: ...` to the console when the load order is broken.
 
 These tests characterize existing behavior, including intentional compatibility quirks; they do not assert that third-party integrations are correct on every installed version. Real WordPress, WooCommerce, Blocks, WPML, Sydney and WBSNG staging checks remain necessary. Existing diagnostic and standalone VAT scripts are retained unchanged.
 

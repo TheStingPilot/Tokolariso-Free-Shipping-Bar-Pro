@@ -44,6 +44,17 @@ function free_shipment_progressbar_bar_asset_version($relative_path){
 
 function free_shipment_progressbar_enqueue_bar_assets(){
 
+    $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+    if (
+        preg_match(
+            '/bot|spider|crawl|bingbot|googlebot|applebot|baiduspider|adsbot/i',
+            $user_agent
+        )
+    ) {
+        return;
+    }
+
     $assets = free_shipment_progressbar_get_bar_assets();
 
     wp_enqueue_style(

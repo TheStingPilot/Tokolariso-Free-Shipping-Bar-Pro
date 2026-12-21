@@ -5,13 +5,15 @@
  * Replaces the 2.2.0 byte-for-byte source reconstruction. Behavior is verified by
  * architecture-regression.php; this script only guards the plugin structure that
  * WordPress and the hook registration order depend on.
+ * php tests/structure-check.php [--root=<plugin directory>]
  */
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit('CLI only.');
 }
 
-$root = dirname(__DIR__);
+$args = getopt('', ['root:']);
+$root = rtrim($args['root'] ?? dirname(__DIR__), '/\\');
 $errors = [];
 
 function fsb_structure_read($path) {

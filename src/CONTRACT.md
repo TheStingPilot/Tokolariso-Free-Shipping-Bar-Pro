@@ -1,11 +1,54 @@
 # External Contracts
 
-Contract baseline: production source 2.1.3, retained by 2.2.0, 2.2.1 and 2.3.0.
+Contract baseline: production source 2.1.3, retained by 2.2.0, 2.2.1, 2.3.0 and 2.3.1. Version 2.4.0 adds the explicit crawler asset-loading exception below.
 This document records observed behavior, including compatibility quirks; it is
 not a claim of exhaustive third-party certification. Changes require explicit
 review, characterization tests and release notes.
 
+## Crawler Asset-Loading Exception (2.4.0)
+
+`free_shipment_progressbar_enqueue_bar_assets()` reads `HTTP_USER_AGENT`, defaults
+to an empty string, and returns before all its enqueues when the following
+case-insensitive pattern matches:
+
+```text
+/bot|spider|crawl|bingbot|googlebot|applebot|baiduspider|adsbot/i
+```
+
+Matching requests do not receive the bar stylesheet, its six scripts or its inline
+arrow labels from this function. Nonmatching, empty and missing agents keep all
+existing handles, ordering, dependencies and arguments. Hooks, AJAX registration,
+nonce behavior, responses, shipping calculations and options are unchanged;
+separate `fsb_ajax` and subtotal/VAT footer output is not suppressed.
+
+This is substring-based presentation policy, not endpoint access control. Direct
+requests and spoofed browser agents remain possible, and legitimate unusual
+agents can match. Full-page cache delivery may bypass the guard or serve bot
+HTML to visitors. Deployments must purge old pages and verify bot/browser cache
+separation; the plugin adds no cache variation. Local `asset-order.php` tests
+verify 13 agents plus a missing header; real cache/browser integration is not tested.
+
 ## Bootstrap and PHP Interfaces
+
+### Progress Scheduling Exception (2.4.1)
+
+Progress requests are now state-driven through one private trailing-debounce
+scheduler, instead of every duplicate event forcing a request. Default delay is
+300 ms, cart DOM 400 ms, upsell success 500 ms and address edits 1200 ms. Existing
+WooCommerce event names remain consumed; their progress listeners are merged.
+Initial loading and startup Blocks invalidation remain. Failed requests can retry
+on a subsequent trigger, but unchanged successful state is not periodically
+refetched. State includes product/variation identity, quantities/prices/totals,
+item data/extensions, coupons, addresses/rates, Classic DOM/cart hash, pickup and
+language. Returning to delivery refreshes; stale responses are not published.
+
+The endpoint, payloads, nonce semantics, globals, selectors and custom event name
+are retained. The custom event now occurs only for an accepted current-state
+response. No new public scheduler API is introduced. Internal timers `fsbTimer`,
+`fsbStoreTimer` and `free_shipment_progressbarCartTimer` are no longer used for
+progress scheduling; external code must not rely on their timing. This is
+per-instance browser-state deduplication, not endpoint protection or a server
+cache. Changes invisible to the browser signature require integration testing.
 
 - Plugin folder/basename: `free-shipping-and-progressbar-pro/free-shipping-and-progressbar-pro.php`.
 - Constants: `FREE_SHIPMENT_PROGRESSBAR_PATH`, `FREE_SHIPMENT_PROGRESSBAR_URL`.
@@ -202,7 +245,10 @@ footer script handles `free-shipment-progressbar-bar-core`, `-address-storage`,
 previous one). `window.free_shipment_progressbar_bar` exists only while these files
 load and is deleted by the last one. `window.free_shipment_progressbar_bar_labels`
 (`previous`, `next`) is new public read-only data. Optimisation plugins that
-combine, reorder or defer scripts must keep this order.
+combine, reorder or defer scripts must keep this order. Since 2.3.1 scripts 4-6
+check this on load; when a helper is missing they log a console error starting
+with `[Free Shipping Bar]` that names the helper and its source file, and the
+bar does not start.
 
 Custom event: `free_shipment_progressbar_progress_data`, dispatched on `document`
 with the entire progress response in `detail`.

@@ -17,9 +17,17 @@ foreach ($file in $phpFiles) {
     & php -l $file.FullName
     if ($LASTEXITCODE -ne 0) { throw "PHP lint failed: $($file.FullName)" }
 }
-foreach ($test in @('structure-check.php', 'architecture-regression.php', 'pro-rata-shipping-vat-test.php')) {
+foreach ($test in @('structure-check.php', 'architecture-regression.php', 'asset-order.php', 'negative-checks.php', 'pro-rata-shipping-vat-test.php')) {
     & php (Join-Path $SourceRoot ('tests\' + $test))
     if ($LASTEXITCODE -ne 0) { throw "Test failed: $test" }
+}
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    & node (Join-Path $SourceRoot 'tests\js-load-order.js')
+    if ($LASTEXITCODE -ne 0) { throw 'Test failed: js-load-order.js' }
+    & node (Join-Path $SourceRoot 'tests\js-scheduler.js')
+    if ($LASTEXITCODE -ne 0) { throw 'Test failed: js-scheduler.js' }
+} else {
+    Write-Warning 'Node.js not found; JS load-order and scheduler tests skipped.'
 }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem

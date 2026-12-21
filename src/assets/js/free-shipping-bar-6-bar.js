@@ -1,6 +1,7 @@
 /* Free Shipping and Progressbar PRO - frontend part 6/6: Bar, upsell carousel, AJAX loading and cart/checkout observers. Load order matters; see ARCHITECTURE.md. */ /* fsb-wrapper */
 (function(){ /* fsb-wrapper */
-const { DEBUG, debugLog, escapeHtml, getBlocksCartData, getBlocksStoreAddress, getCheckoutDomAddress, getStoredCartAddress, hideBar, isCartVisiblyEmpty, normalizeCartAddress, safeImage, setCartCounterValue, storeCartAddress, syncSydneyCartCounter } = window.free_shipment_progressbar_bar; delete window.free_shipment_progressbar_bar; /* fsb-wrapper */
+const __fsbNs = window.free_shipment_progressbar_bar || {}; const __fsbFrom = {"DEBUG": "free-shipping-bar-1-core.js", "debugLog": "free-shipping-bar-1-core.js", "escapeHtml": "free-shipping-bar-1-core.js", "getBlocksCartData": "free-shipping-bar-3-cart-state.js", "getBlocksStoreAddress": "free-shipping-bar-4-checkout-address.js", "getCheckoutDomAddress": "free-shipping-bar-4-checkout-address.js", "getStoredCartAddress": "free-shipping-bar-2-address-storage.js", "hideBar": "free-shipping-bar-1-core.js", "isCartVisiblyEmpty": "free-shipping-bar-3-cart-state.js", "normalizeCartAddress": "free-shipping-bar-2-address-storage.js", "safeImage": "free-shipping-bar-1-core.js", "setCartCounterValue": "free-shipping-bar-5-sydney-counter.js", "storeCartAddress": "free-shipping-bar-2-address-storage.js", "syncSydneyCartCounter": "free-shipping-bar-5-sydney-counter.js"}; const __fsbMissing = Object.keys(__fsbFrom).filter(function (name) { return !(name in __fsbNs); }); if (__fsbMissing.length) { console.error('[Free Shipping Bar] free-shipping-bar-6-bar.js did not start. Missing helpers: ' + __fsbMissing.map(function (name) { return name + ' (expected from ' + __fsbFrom[name] + ')'; }).join(', ') + '. The plugin scripts must load in order: 1-core, 2-address-storage, 3-cart-state, 4-checkout-address, 5-sydney-counter, 6-bar. Check optimisation plugins (combine/defer/async/exclude) and caches.'); return; } /* fsb-wrapper */
+const { DEBUG, debugLog, escapeHtml, getBlocksCartData, getBlocksStoreAddress, getCheckoutDomAddress, getStoredCartAddress, hideBar, isCartVisiblyEmpty, normalizeCartAddress, safeImage, setCartCounterValue, storeCartAddress, syncSydneyCartCounter } = __fsbNs; delete window.free_shipment_progressbar_bar; /* fsb-wrapper */
 function initBar() {
 
     if (typeof fsb_ajax === 'undefined') {
@@ -8,7 +9,8 @@ function initBar() {
     } // END if
 
     let loading = false;
-    let pendingLoad = false;
+    let updateTimer = null;
+    let lastLoadedSignature = null;
     let storeSubscribed = false;
 
     const isCartPage =
@@ -686,22 +688,101 @@ if (DEBUG) {
     } // END catch
 } // END try
 	
-    function loadBar(force = false) {
+    function stableState(value) {
+        if (Array.isArray(value)) {
+            return value.map(stableState);
+        }
+        if (value && typeof value === 'object') {
+            return Object.keys(value).sort().reduce(function(result, key){
+                result[key] = stableState(value[key]);
+                return result;
+            }, {});
+        }
+        return value;
+    }
+
+    function getProgressState() {
+        const cart = getBlocksCartData();
+        const address = getCartAddress();
+        const root = document.querySelector('.woocommerce-cart-form, .wc-block-cart-items')
+            || document.querySelector('.woocommerce-mini-cart');
+        const rows = root ? Array.from(root.querySelectorAll(
+            '.cart_item, .wc-block-cart-items__row, .woocommerce-mini-cart-item'
+        )).map(function(row){
+            const quantity = row.querySelector('input.qty, .wc-block-components-quantity-selector__input');
+            const remove = row.querySelector('[data-cart_item_key], [data-cart-item-key], .remove');
+            const product = row.querySelector('.product-name a, .wc-block-components-product-name, a:not(.remove)');
+            return {
+                key: remove?.getAttribute('data-cart_item_key')
+                    || remove?.getAttribute('data-cart-item-key') || quantity?.name || '',
+                product: product?.getAttribute('href') || '',
+                quantity: quantity?.value || '',
+                text: (row.textContent || '').replace(/\s+/g, ' ').trim()
+            };
+        }) : [];
+        const shipping = Array.from(document.querySelectorAll(
+            'input[name^="shipping_method"]:checked, select[name^="shipping_method"], '
+            + '.wc-block-components-segmented-control__button[aria-checked="true"], '
+            + '.wc-block-components-segmented-control__button.is-active'
+        )).map(function(field){
+            return field.value || field.getAttribute('data-value') || field.textContent.trim();
+        });
+        const totals = Array.from(document.querySelectorAll(
+            '.cart_totals .shop_table, .woocommerce-checkout-review-order-table, .woocommerce-mini-cart__total'
+        )).map(function(node){ return (node.textContent || '').replace(/\s+/g, ' ').trim(); });
+        const cookieHash = (document.cookie || '').match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/);
+        const pickup = pickupSelected();
+        const signature = JSON.stringify(stableState({
+            address,
+            useCustomerAddress: Boolean(fsb_ajax.use_customer_address),
+            language: document.documentElement?.lang || '',
+            empty: isCartVisiblyEmpty(),
+            pickup,
+            rows, shipping, totals,
+            cartHash: cookieHash ? cookieHash[1] : '',
+            items: cart?.items?.map(function(item){
+                return {
+                    key: item.key, id: item.id, quantity: item.quantity,
+                    variation: item.variation, itemData: item.item_data,
+                    prices: item.prices, totals: item.totals, extensions: item.extensions
+                };
+            }) ?? null,
+            cartTotals: cart?.totals ?? null,
+            coupons: cart?.coupons ?? null,
+            shippingAddress: cart?.shippingAddress ?? null,
+            billingAddress: cart?.billingAddress ?? null,
+            rates: cart?.shippingRates ?? null
+        }));
+        return { address, pickup, signature };
+    }
+
+    // All triggers share one trailing debounce; compare state, not event counts.
+    function scheduleBarUpdate(reason, delay = 300) {
+        clearTimeout(updateTimer);
+        debugLog('[FREE SHIPPING] SCHEDULE', reason);
+        updateTimer = setTimeout(function(){
+            updateTimer = null;
+            const state = getProgressState();
+            if (state.pickup) {
+                hideBar();
+                lastLoadedSignature = null;
+                return;
+            }
+            if (loading || state.signature === lastLoadedSignature) {
+                return;
+            }
+            loadBar(state);
+        }, delay);
+    }
+
+    function loadBar(state) {
 
         debugLog(
             '[FREE SHIPPING] LOAD BAR',
             {
-                force,
                 loading
             }
         );
-
-        if (loading) {
-
-            pendingLoad = true;
-
-            return;
-        } // END if
 
         loading = true;
 
@@ -709,7 +790,7 @@ if (DEBUG) {
          * Pickup?
          */
 
-        if (pickupSelected()) {
+        if (state.pickup) {
 
             hideBar();
 
@@ -719,7 +800,7 @@ if (DEBUG) {
         } // END if
 
         const address =
-            getCartAddress();
+            state.address;
 
         /*
          * AJAX
@@ -848,6 +929,12 @@ if (DEBUG) {
 })
 
 .then(data => {
+
+    // Do not publish a response for a cart/address that has already changed.
+    if (getProgressState().signature !== state.signature) {
+        return;
+    }
+    lastLoadedSignature = state.signature;
 
     window.free_shipment_progressbarLastProgressData =
         data;
@@ -984,16 +1071,9 @@ if (DEBUG) {
 
             loading = false;
 
-            if (pendingLoad) {
-
-                pendingLoad = false;
-
-                setTimeout(function(){
-
-                    loadBar(true);
-
-                }, 150);
-            } // END if
+            if (updateTimer === null && getProgressState().signature !== state.signature) {
+                scheduleBarUpdate('changed-during-request');
+            }
         });
     } // END catch
 
@@ -1001,7 +1081,7 @@ if (DEBUG) {
  * INIT
  */
 
-loadBar(true);
+scheduleBarUpdate('initial');
 	
 	/*
  * FORCE WooCommerce Blocks refresh
@@ -1052,7 +1132,8 @@ whenCartStoreReady(function(){
 
     storeSubscribed = true;
 
-    let previousTotals = '';
+    let previousState = getProgressState().signature;
+    scheduleBarUpdate('blocks-ready');
 
     wp.data.subscribe(function(){
 
@@ -1065,28 +1146,11 @@ whenCartStoreReady(function(){
                 return;
             } // END if
 
-            const currentTotals =
-                JSON.stringify(cart.totals);
-
-            if (
-                currentTotals === previousTotals
-            ) {
-                return;
-            } // END try
-
-            previousTotals =
-                currentTotals;
-
-            clearTimeout(
-                window.fsbStoreTimer
-            );
-
-            window.fsbStoreTimer =
-                setTimeout(function(){
-
-                    loadBar(true);
-
-                }, 300);
+            const currentState = getProgressState().signature;
+            if (currentState !== previousState) {
+                previousState = currentState;
+                scheduleBarUpdate('blocks-store');
+            }
 
         } catch(e){}
     });
@@ -1102,14 +1166,9 @@ if (window.jQuery) {
 
         'updated_cart_totals updated_wc_div wc_fragments_refreshed added_to_cart removed_from_cart updated_checkout',
 
-        function(){
-
-            setTimeout(function(){
-
-                loadBar(true);
-
-            }, 500);
-        } // END if
+        function(event){
+            scheduleBarUpdate(event.type);
+        }
     );
 } // END if
 
@@ -1134,31 +1193,6 @@ if (window.jQuery) {
     );
 } // END if
 
-/*
- * Alleen WooCommerce fragments observeren
- */
-
-if (window.jQuery) {
-
-    jQuery(document.body).on(
-
-        'wc_fragments_refreshed added_to_cart removed_from_cart updated_checkout',
-
-        function(){
-
-            clearTimeout(
-                window.fsbTimer
-            );
-
-            window.fsbTimer =
-                setTimeout(function(){
-
-                    loadBar(true);
-
-                }, 300); 
-        } // END if
-    );
-} // END if
 		
 /*
  * Shipping switch
@@ -1190,34 +1224,7 @@ document.body.addEventListener(
          * checked state kan updaten
          */
 
-        setTimeout(function(){
-
-            const isPickup =
-                pickupSelected();
-
-            debugLog(
-                'PICKUP:',
-                isPickup
-            );
-
-            if (isPickup) {
-
-                debugLog(
-                    'HIDE BAR'
-                );
-
-                hideBar();
-
-            } else {
-
-                debugLog(
-                    'SHOW BAR'
-                );
-
-                loadBar(true);
-            } // END else
-
-        }, 300);
+        scheduleBarUpdate('shipping-switch');
     } // END if
 );
 
@@ -1438,11 +1445,7 @@ if (window.jQuery) {
          * Free shipping bar refresh
          */
 
-        setTimeout(function(){
-
-            loadBar(true);
-
-        }, 500);
+        scheduleBarUpdate('upsell-added', 500);
     } // END if
 });
 });
@@ -1481,71 +1484,8 @@ function getCartDomSignature() {
 } // END function getCartDomSignature()
 
 const cartObserver = new MutationObserver(function(){
-
-    clearTimeout(window.free_shipment_progressbarCartTimer);
-
-    window.free_shipment_progressbarCartTimer =
-        setTimeout(function(){
-
-const cartSignature =
-    getCartDomSignature();
-
-if (
-    cartSignature
-    &&
-    cartSignature === window.free_shipment_progressbarLastCartDomSignature
-) {
-    return;
-} // END if
-
-window.free_shipment_progressbarLastCartDomSignature =
-    cartSignature;
-
-if (DEBUG) {
-
-    console.log(
-        'BLOCKS CART CHANGE DETECTED'
-    );
-
-} // END if (DEBUG)
-
-/*
- * Empty cart detectie
- */
-
-const emptyCart =
-    document.querySelector(
-        '.wc-block-cart__empty-cart'
-    );
-
-if (emptyCart) {
-
-    if (DEBUG) {
-
-        console.log(
-            'EMPTY CART DETECTED'
-        );
-
-    } // END if (DEBUG)
-
-    /*
-     * Header reset
-     */
-
-    setCartCounterValue(0);
-
-    hideBar();
-
-    return;
-
-} // END if (emptyCart)
-
-            syncSydneyCartCounter();
-
-            loadBar(true);
-
-        }, 400);
-
+    syncSydneyCartCounter();
+    scheduleBarUpdate('cart-dom', 400);
 }); /* END MutationObserver */
 
 function observeBlocksCartNode() {
@@ -1598,8 +1538,6 @@ if (!observeBlocksCartNode()) {
      * Address changes
      */
 
-    let addressTimeout = null;
-
     [
         'change',
         'input',
@@ -1636,16 +1574,7 @@ if (!observeBlocksCartNode()) {
                     return;
                 } // END if
 
-                clearTimeout(
-                    addressTimeout
-                );
-
-                addressTimeout =
-                    setTimeout(function(){
-
-                        loadBar(true);
-
-                    }, 1200);
+                scheduleBarUpdate('address', 1200);
             } // END if
         );
     });

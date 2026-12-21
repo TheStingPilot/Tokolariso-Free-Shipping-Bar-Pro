@@ -1,0 +1,8 @@
+{
+  "release": "2.4.1",
+  "reason": "Intentional state-aware progress scheduler; backend baseline remains 2.1.3.",
+  "bar_footer": {
+    "bytes": 56303,
+    "sha256": "664098cb14da35314135cbe158eb66d5a5b7d2b35b77c8fe6b3f4e66e2764087"
+  }
+}

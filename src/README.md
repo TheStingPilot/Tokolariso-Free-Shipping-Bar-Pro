@@ -2,7 +2,87 @@
 
 Technical documentation for the WooCommerce plugin **Free Shipping and Progressbar PRO**.
 
-Current plugin version: `2.3.0`
+Current plugin version: `2.4.1`
+
+## Release 2.4.1: State-Aware Progress Scheduler
+
+All progress refresh triggers now use one trailing debounce (default 300 ms;
+cart DOM changes 400 ms, upsell success 500 ms, address edits 1200 ms). Duplicate
+WooCommerce refresh event handlers are merged. A successful response is reused
+while the observed cart/address/shipping/language state remains unchanged.
+There is still one initial request; reliable empty-cart startup suppression is
+not part of this release. The existing startup Blocks-store invalidation remains.
+
+The signature includes Blocks product/variation IDs, quantities, line prices and
+totals, item data/extensions, coupons, addresses and shipping rates, plus Classic
+cart DOM rows/totals, selected shipping methods, the WooCommerce cart-hash cookie,
+pickup state and document language. Products with equal totals are not treated
+as identical. Third-party changes invisible to these inputs cannot be detected
+without an observable update. No PHP handler, calculation or response is changed.
+
+Only one progress request runs per bar instance. Updates during a request are
+re-evaluated after completion; obsolete responses are not published. Returning
+from pickup to delivery refreshes the hidden bar. Failed requests do not start a
+retry loop and can be retried by a subsequent trigger. No shared cart response
+cache, new setting or migration is introduced. The 2.4.0 crawler guard is retained.
+
+Run `node tests/js-scheduler.js` for deterministic scenarios using the real bar
+script and fake browser/timers/network. This does not replace live Classic,
+Blocks, WPML, Sydney and WP-Optimize staging checks. Existing backend fixtures
+stay on 2.1.3; only the intentionally changed bar-footer hash uses a 2.4.1 fixture.
+
+## Release 2.4.0: Crawler Asset Guard
+
+`free_shipment_progressbar_enqueue_bar_assets()` in `includes/frontend/display.php`
+now checks `HTTP_USER_AGENT` before enqueuing any bar assets. Matching is
+case-insensitive, using `/bot|spider|crawl|bingbot|googlebot|applebot|baiduspider|adsbot/i`.
+Recognized crawlers receive neither the bar stylesheet, its six scripts nor the
+inline arrow labels from this function, preventing those scripts from initiating
+the progress AJAX request on freshly generated pages. Normal browser user-agents,
+empty headers and missing headers retain the existing asset loading behavior.
+
+The AJAX handler, shipping calculations, upsell rules, giftcard handling, WPML
+integration, options and database schema are unchanged. The separate inline
+`fsb_ajax` configuration and subtotal/VAT display script remain unchanged too.
+No migration or new setting is required.
+
+This is a user-agent loading guard, not endpoint protection or verified bot
+identification: spoofed agents and direct AJAX requests are not blocked, and
+unusual visitor agents containing a matching substring are excluded. Purge old
+page caches when deploying. Full-page caching must keep bot/browser variants
+separate or avoid sharing these pages; otherwise a bot may receive cached scripts
+or a browser may receive HTML without the bar. No cache variation is configured
+by this release. Real browser and hosting cache behavior must be checked on staging.
+
+`php tests/asset-order.php` now also checks 13 bot/browser/empty user-agents plus
+a missing header. The existing release checks below remain applicable.
+
+## Maintenance Release 2.3.1
+
+No functional changes; adds observability and stronger release tests for the 2.3.0 asset split.
+
+- Browser self-check: scripts 4, 5 and 6 verify on load that every helper they need
+  from earlier scripts is present. If not, they log one console error naming the
+  missing helpers and the file each should come from, and do not start (before, a
+  wrong load order surfaced as an unspecific TypeError or later as a missing function).
+- `tests/asset-order.php`: explicit check of stylesheet, script order, dependency
+  chain, footer placement, labels, and that helpers only flow from earlier to later
+  scripts. Prints expected vs actual order on failure.
+- `tests/negative-checks.php`: copies the plugin to a temporary folder, introduces
+  six deliberate defects and requires the tests to fail on each (and pass unchanged).
+- `tests/js-load-order.js` (optional, Node.js): loads the six scripts in a minimal
+  fake browser; normal order must start cleanly, broken orders must be reported.
+
+Run all checks:
+
+```bash
+php tests/structure-check.php
+php tests/architecture-regression.php
+php tests/asset-order.php
+php tests/negative-checks.php
+php tests/pro-rata-shipping-vat-test.php
+node tests/js-load-order.js   # optional
+```
 
 ## Release 2.3.0
 
@@ -486,6 +566,28 @@ free-shipping-and-progressbar-pro/
 Do not include historical zip files inside the installable zip.
 
 ## Changelog
+
+### 2.4.1 - 2026-12-10
+
+- Merged duplicate WooCommerce progress-refresh handlers into one event handler.
+- Routed progress triggers through one debounced scheduler with state-based deduplication.
+- Detect equal-total product replacements, coupon, address, shipping and language changes; preserve a follow-up for changed state during in-flight requests and discard stale responses.
+- Retained initial cart loading, Blocks startup invalidation, crawler asset guard and backend shipping/AJAX behavior.
+- Added deterministic scheduler tests and an explicit new bar-footer fixture without replacing the backend baseline.
+
+### 2.4.0 - 2026-12-09
+
+- Added a case-insensitive crawler user-agent guard before bar asset enqueueing.
+- Skip the stylesheet, six bar scripts and inline arrow labels for matching agents without changing the AJAX handler.
+- Preserve existing asset loading for normal browser, empty and missing user-agent headers.
+- Extended asset-order tests with crawler and desktop/mobile browser cases.
+- Documented substring false positives, spoofing/direct-request limitations and full-page cache requirements; no settings or database migration is introduced.
+
+### 2.3.1 - 2026-11-27
+
+- Added a load-time self-check to the bar scripts that names missing helpers and their source file in the console.
+- Added `tests/asset-order.php`, `tests/negative-checks.php` and optional `tests/js-load-order.js`; `structure-check.php` accepts `--root`.
+- Release script runs the new tests. No changes to shipping, AJAX, hooks, options or rendered behaviour.
 
 ### 2.3.0 - 2026-11-27
 

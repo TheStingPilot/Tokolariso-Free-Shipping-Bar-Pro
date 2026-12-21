@@ -1,6 +1,7 @@
 /* Free Shipping and Progressbar PRO - frontend part 5/6: Sydney theme cart counter synchronisation. Load order matters; see ARCHITECTURE.md. */ /* fsb-wrapper */
 (function(){ /* fsb-wrapper */
-const { DEBUG, getBlocksCartData, getCartItemCount, hideBar, isCartVisiblyEmpty } = window.free_shipment_progressbar_bar; /* fsb-wrapper */
+const __fsbNs = window.free_shipment_progressbar_bar || {}; const __fsbFrom = {"DEBUG": "free-shipping-bar-1-core.js", "getBlocksCartData": "free-shipping-bar-3-cart-state.js", "getCartItemCount": "free-shipping-bar-3-cart-state.js", "hideBar": "free-shipping-bar-1-core.js", "isCartVisiblyEmpty": "free-shipping-bar-3-cart-state.js"}; const __fsbMissing = Object.keys(__fsbFrom).filter(function (name) { return !(name in __fsbNs); }); if (__fsbMissing.length) { console.error('[Free Shipping Bar] free-shipping-bar-5-sydney-counter.js did not start. Missing helpers: ' + __fsbMissing.map(function (name) { return name + ' (expected from ' + __fsbFrom[name] + ')'; }).join(', ') + '. The plugin scripts must load in order: 1-core, 2-address-storage, 3-cart-state, 4-checkout-address, 5-sydney-counter, 6-bar. Check optimisation plugins (combine/defer/async/exclude) and caches.'); return; } /* fsb-wrapper */
+const { DEBUG, getBlocksCartData, getCartItemCount, hideBar, isCartVisiblyEmpty } = __fsbNs; /* fsb-wrapper */
 function setCartCounterValue(count) {
 
     const normalizedCount =
