@@ -69,6 +69,15 @@ $cases = [
             "require_once __DIR__ . '/frontend/config.php';\nrequire_once __DIR__ . '/support.php';",
             "require_once __DIR__ . '/support.php';\nrequire_once __DIR__ . '/frontend/config.php';");
     }, ['structure'], 1],
+    'empty-cart cookie guard removed (2.4.2)' => [function ($r) use ($js) {
+        fsb_neg_replace($r . $js . 'free-shipping-bar-6-bar.js',
+            'if (!hasCartCookie()) {', 'if (false) {');
+    }, ['scheduler'], 1],
+    'crawler user-agent guard reintroduced (2.4.2)' => [function ($r) {
+        fsb_neg_replace($r . '/includes/frontend/display.php',
+            '    $assets = free_shipment_progressbar_get_bar_assets();',
+            "    if (preg_match('/bot/i', \$_SERVER['HTTP_USER_AGENT'] ?? '')) { return; }\n    \$assets = free_shipment_progressbar_get_bar_assets();");
+    }, ['order'], 1],
     'scheduler state deduplication disabled' => [function ($r) use ($js) {
         fsb_neg_replace($r . $js . 'free-shipping-bar-6-bar.js',
             'loading || state.signature === lastLoadedSignature', 'loading');

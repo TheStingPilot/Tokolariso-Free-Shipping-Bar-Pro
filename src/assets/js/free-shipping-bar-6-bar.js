@@ -756,6 +756,17 @@ if (DEBUG) {
         return { address, pickup, signature };
     }
 
+    /*
+     * 2.4.2: WooCommerce sets woocommerce_items_in_cart and woocommerce_cart_hash
+     * as soon as the session cart has items and removes both when it is emptied.
+     * Without either cookie the endpoint can only answer empty_cart, so the
+     * request is skipped and its empty-cart result is applied locally. A cookie
+     * appearing later (add to cart) changes the state signature and loads the bar.
+     */
+    function hasCartCookie() {
+        return /(?:^|;\s*)woocommerce_(?:items_in_cart|cart_hash)=[^;]/.test(document.cookie || '');
+    }
+
     // All triggers share one trailing debounce; compare state, not event counts.
     function scheduleBarUpdate(reason, delay = 300) {
         clearTimeout(updateTimer);
@@ -769,6 +780,13 @@ if (DEBUG) {
                 return;
             }
             if (loading || state.signature === lastLoadedSignature) {
+                return;
+            }
+            if (!hasCartCookie()) {
+                debugLog('[FREE SHIPPING] SKIP', 'no cart cookie: empty cart');
+                setCartCounterValue(0);
+                hideBar();
+                lastLoadedSignature = state.signature;
                 return;
             }
             loadBar(state);

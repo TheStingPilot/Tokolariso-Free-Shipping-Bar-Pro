@@ -2,7 +2,37 @@
 
 Technical documentation for the WooCommerce plugin **Free Shipping and Progressbar PRO**.
 
-Current plugin version: `2.4.1`
+Current plugin version: `2.4.2`
+
+## Release 2.4.2: Empty-Cart Request Guard
+
+The progress scheduler no longer calls the `get_free_shipping_progress` endpoint
+when the browser carries neither the `woocommerce_items_in_cart` nor the
+`woocommerce_cart_hash` cookie. WooCommerce sets these cookies as soon as the
+session cart has items and removes them when it is emptied, so without them the
+endpoint can only answer `empty_cart`. The scheduler applies that answer locally
+(cart counter 0, bar hidden) and stores the state signature. When a cookie
+appears later, for example after add to cart, the signature changes and the bar
+loads exactly once as before. Carts with items, the cart page, checkout,
+pickup handling and the PHP handler are unchanged.
+
+Effect: visitors with an empty cart, and crawlers, no longer cause an uncached
+`admin-ajax.php` request on every page view. On shared hosting with a low
+database connection limit this removes most progress requests.
+
+The 2.4.0 crawler user-agent guard is removed. Full-page caches (for example
+WP-Optimize) store one HTML copy for crawlers and browsers alike; a crawler that
+generated a page first left it without the bar for every visitor until the cache
+expired. Crawlers carry no WooCommerce cart cookies, so the new guard already
+keeps them away from the endpoint while the cached HTML stays the same for all
+agents. Purge the page cache after deploying.
+
+Tests: `tests/js-scheduler.js` adds five empty-cart scenarios (no cookies, unrelated
+cookies, add to cart after an empty start, a single `items_in_cart` cookie,
+emptying the cart); `tests/asset-order.php` now requires identical assets for all
+13 agents and a missing header; `tests/negative-checks.php` adds two defects
+(guard removed, user-agent guard reintroduced). The bar-footer fixture is
+`tests/fixtures/frontend-2.4.2.json`; backend and other footers still match 2.1.3.
 
 ## Release 2.4.1: State-Aware Progress Scheduler
 
@@ -566,6 +596,13 @@ free-shipping-and-progressbar-pro/
 Do not include historical zip files inside the installable zip.
 
 ## Changelog
+
+### 2.4.2 - 2026-12-21
+
+- Skip the progress request when no WooCommerce cart cookie is present (empty cart); apply the empty-cart result locally.
+- Removed the 2.4.0 crawler user-agent asset guard, so full-page caches serve the same HTML to crawlers and browsers; crawlers have no cart cookies and no longer reach the endpoint.
+- Added five scheduler scenarios and two negative checks; asset-order test now requires equal assets for every user-agent.
+- New bar-footer fixture `frontend-2.4.2.json`; backend behaviour, AJAX handler, options and calculations unchanged.
 
 ### 2.4.1 - 2026-12-10
 

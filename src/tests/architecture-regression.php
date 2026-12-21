@@ -95,7 +95,7 @@ function wp_add_inline_script($handle, $data, $position = 'after') {
  * 2.3.0 moved the bar CSS/JS from an inline footer block to enqueued files.
  * Rebuild the former inline block from those files (dropping wrapper lines
  * marked fsb-wrapper and resolving the label placeholders) so the delivered
- * code is compared with an explicit footer fixture. Since 2.4.1 only the bar
+ * code is compared with an explicit footer fixture. Since 2.4.1 (now 2.4.2) only the bar
  * footer has a new fixture; all backend and other footer observations use 2.1.3.
  */
 function fsb_inline_equivalent_of_enqueued_bar($root) {
@@ -396,7 +396,7 @@ if (isset($args['capture'])) {
     exit(0);
 }
 $expected = json_decode(file_get_contents(__DIR__ . '/fixtures/behavior-2.1.3.json'), true, 512, JSON_THROW_ON_ERROR);
-$frontend = json_decode(file_get_contents(__DIR__ . '/fixtures/frontend-2.4.1.json'), true, 512, JSON_THROW_ON_ERROR);
+$frontend = json_decode(file_get_contents(__DIR__ . '/fixtures/frontend-2.4.2.json'), true, 512, JSON_THROW_ON_ERROR);
 $expected['footer'][9] = $frontend['bar_footer'];
 $actual = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 // Independent money checks supplement the differential baseline.
@@ -416,4 +416,4 @@ if ($failed) {
     fwrite(STDERR, 'FAIL: ' . implode(', ', $failed) . PHP_EOL);
     exit(1);
 }
-echo 'PASS: ' . count($actual) . ' characterization groups; backend/other footers match 2.1.3, bar footer matches 2.4.1.' . PHP_EOL;
+echo 'PASS: ' . count($actual) . ' characterization groups; backend/other footers match 2.1.3, bar footer matches 2.4.2.' . PHP_EOL;

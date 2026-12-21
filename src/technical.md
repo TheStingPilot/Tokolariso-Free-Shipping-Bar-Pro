@@ -1,6 +1,23 @@
 # Technical Notes
 
-Current plugin version: `2.4.1`
+Current plugin version: `2.4.2`
+
+## Empty-Cart Request Guard (2.4.2)
+
+`scheduleBarUpdate()` checks `hasCartCookie()` after the pickup and signature
+checks and before `loadBar()`. The helper matches `woocommerce_items_in_cart` or
+`woocommerce_cart_hash` with a non-empty value in `document.cookie`. Without
+either cookie it calls `setCartCounterValue(0)` and `hideBar()`, exactly what the
+`empty_cart` response branch does, and stores the signature so unchanged events
+do not repeat the work. The signature already contains the cart-hash cookie, so a
+later add to cart triggers one normal request. The PHP endpoint still answers
+direct calls unchanged.
+
+The 2.4.0 user-agent check in `free_shipment_progressbar_enqueue_bar_assets()` is
+removed: assets no longer depend on the request agent, which keeps full-page
+cache output identical for crawlers and browsers. `tests/asset-order.php` asserts
+equal enqueues for all agents; `tests/negative-checks.php` fails if a user-agent
+guard returns or the cookie guard is disabled.
 
 ## Central Progress Scheduler (2.4.1)
 
@@ -27,10 +44,13 @@ No backend endpoint, options or calculation changes. This is observation-based
 deduplication, not cross-tab coordination, bot protection or caching of server
 changes invisible to the browser. Third-party integrations need staging coverage.
 `node tests/js-scheduler.js` exercises the real script with deterministic clocks
-and mocked HTTP. The bar output hash intentionally uses `frontend-2.4.1.json`;
+and mocked HTTP. The bar output hash intentionally uses `frontend-2.4.2.json` (2.4.1 originally);
 backend and other footer observations still use `behavior-2.1.3.json` unchanged.
 
-## Crawler Asset Loading (2.4.0)
+## Crawler Asset Loading (2.4.0, removed in 2.4.2)
+
+Historical; see the 2.4.2 section above.
+
 
 The first operation in `free_shipment_progressbar_enqueue_bar_assets()` reads
 `$_SERVER['HTTP_USER_AGENT'] ?? ''` and returns for a case-insensitive match of
@@ -55,7 +75,7 @@ are local test-double checks, not live crawler/browser or hosting-cache certific
 
 `free-shipping-and-progressbar-pro.php` bootstraps the plugin after WooCommerce is available and loads the admin and frontend modules.
 
-`includes/free-shipping-bar.php` is the compatibility loader for the 14 runtime modules documented in `ARCHITECTURE.md`. It loads them in their original sequence. Public functions and callbacks are retained; 2.4.0 intentionally changes bar asset output for matching crawler user-agents only.
+`includes/free-shipping-bar.php` is the compatibility loader for the 14 runtime modules documented in `ARCHITECTURE.md`. It loads them in their original sequence. Public functions and callbacks are retained; 2.4.0 changed bar asset output for matching crawler user-agents; 2.4.2 removes that exception again.
 
 `includes/admin/settings.php` contains the WooCommerce admin settings page, upsell rule editor, admin product search endpoint, WPML-aware product lookups, and debug settings.
 

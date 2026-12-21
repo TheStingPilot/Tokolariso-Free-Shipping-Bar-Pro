@@ -44,16 +44,13 @@ function free_shipment_progressbar_bar_asset_version($relative_path){
 
 function free_shipment_progressbar_enqueue_bar_assets(){
 
-    $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-
-    if (
-        preg_match(
-            '/bot|spider|crawl|bingbot|googlebot|applebot|baiduspider|adsbot/i',
-            $user_agent
-        )
-    ) {
-        return;
-    }
+    /*
+     * 2.4.2: the 2.4.0 user-agent guard is removed. Full-page caches share one
+     * HTML copy between crawlers and browsers, so a crawler could cache a page
+     * without the bar for every visitor. Crawlers carry no WooCommerce cart
+     * cookies, so the 2.4.2 empty-cart guard in free-shipping-bar-6-bar.js
+     * already keeps them from calling the progress endpoint.
+     */
 
     $assets = free_shipment_progressbar_get_bar_assets();
 

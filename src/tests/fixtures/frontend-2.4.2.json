@@ -1,0 +1,8 @@
+{
+  "release": "2.4.2",
+  "reason": "Empty-cart cookie guard in the progress scheduler; backend baseline remains 2.1.3.",
+  "bar_footer": {
+    "bytes": 57140,
+    "sha256": "975737eb7d38defbef2f4eb6bb5a7b48aadaeec4f2d8e6e84ba8d8fae6cdb049"
+  }
+}

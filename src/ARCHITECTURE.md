@@ -1,6 +1,13 @@
 # Architecture Review and Roadmap
 
-Version: 2.4.1. Reference behavior: the supplied production 2.1.3 source, with the documented later release changes.
+Version: 2.4.2. Reference behavior: the supplied production 2.1.3 source, with the documented later release changes.
+
+## 2.4.2 Empty-Cart Request Guard
+
+The scheduler in `free-shipping-bar-6-bar.js` owns the decision not to call the
+progress endpoint without WooCommerce cart cookies; it applies the `empty_cart`
+result locally. The presentation boundary (`includes/frontend/display.php`) no
+longer varies assets by user-agent, so cached HTML is agent-independent.
 
 ## 2.4.1 Scheduler Ownership
 
@@ -20,7 +27,7 @@ integration risks; deduplication is per instance, not across tabs. Deterministic
 the 2.1.3 backend/other-footer fixture remains unchanged. Live Classic/Blocks,
 Sydney, WPML and cache integration must still be verified on staging.
 
-## 2.4.0 Asset Loading Policy
+## 2.4.0 Asset Loading Policy (withdrawn in 2.4.2)
 
 The frontend presentation boundary owns a narrow crawler guard in
 `free_shipment_progressbar_enqueue_bar_assets()` (`includes/frontend/display.php`).

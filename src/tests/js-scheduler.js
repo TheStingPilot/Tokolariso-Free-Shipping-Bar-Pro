@@ -17,8 +17,11 @@ function browser(blocks = true) {
         cookie: 'woocommerce_cart_hash=one', pickup: false, language: 'nl', empty: false
     };
     const noop = () => {};
+    const calls = {hideBar: 0, counter: []};
     const helpers = {DEBUG: false};
-    ['debugLog', 'escapeHtml', 'hideBar', 'safeImage', 'setCartCounterValue', 'storeCartAddress', 'syncSydneyCartCounter'].forEach(n => helpers[n] = noop);
+    ['debugLog', 'escapeHtml', 'safeImage', 'storeCartAddress', 'syncSydneyCartCounter'].forEach(n => helpers[n] = noop);
+    helpers.hideBar = () => { calls.hideBar++; };
+    helpers.setCartCounterValue = value => { calls.counter.push(value); };
     helpers.getBlocksCartData = () => blocks ? state.cart : null;
     helpers.getBlocksStoreAddress = () => blocks ? state.address : null;
     helpers.getCheckoutDomAddress = () => state.address;
@@ -91,7 +94,7 @@ function browser(blocks = true) {
         await settle();
     }
     return {
-        state, ctx, requests, advance, settle,
+        state, ctx, requests, advance, settle, calls,
         event: type => events.filter(h => h.types.includes(type)).forEach(h => h.fn({type})),
         store: () => subscribers.forEach(fn => fn()),
         mutation: () => observers.forEach(fn => fn()),
@@ -193,11 +196,48 @@ async function ready(blocks = true) {
         await b.advance(2000); assert.equal(b.requests.length, 1);
         b.event('updated_checkout'); await b.advance(500); assert.equal(b.requests.length, 2);
     });
-    await test('empty-cart initial fetch retained; repeated empty events deduplicated', async () => {
+    await test('empty cart with a remaining cart cookie still fetches once; repeated empty events deduplicated', async () => {
         const b = browser(); b.state.empty = true; b.state.cart.items = [];
         await b.advance(1000); await b.respond();
         b.event('removed_from_cart'); b.mutation(); await b.advance(1000);
         assert.equal(b.requests.length, 1);
+    });
+    await test('2.4.2: no cart cookies means no request; bar hidden and counter 0 locally', async () => {
+        for (const blocks of [true, false]) {
+            const b = browser(blocks); b.state.cookie = ''; b.state.empty = true; b.state.cart.items = [];
+            await b.advance(2000);
+            assert.equal(b.requests.length, 0);
+            assert.ok(b.calls.hideBar >= 1);
+            assert.deepEqual(b.calls.counter, [0]);
+            ['wc_fragments_refreshed', 'updated_wc_div', 'removed_from_cart'].forEach(b.event); b.store(); b.mutation();
+            await b.advance(2000);
+            assert.equal(b.requests.length, 0);
+            assert.deepEqual(b.calls.counter, [0]);
+        }
+    });
+    await test('2.4.2: unrelated cookies do not count as a cart cookie', async () => {
+        const b = browser(); b.state.cookie = 'wp_woocommerce_session_x=1; xwoocommerce_cart_hash=1; woocommerce_items_in_cart=';
+        await b.advance(2000); assert.equal(b.requests.length, 0);
+    });
+    await test('2.4.2: adding to cart after an empty start loads the bar once', async () => {
+        const b = browser(false); b.state.cookie = ''; b.state.empty = true;
+        await b.advance(1000); assert.equal(b.requests.length, 0);
+        b.state.cookie = 'woocommerce_items_in_cart=1; woocommerce_cart_hash=abc'; b.state.empty = false;
+        b.event('added_to_cart'); b.event('wc_fragments_refreshed'); await b.advance(1000);
+        assert.equal(b.requests.length, 1);
+        await b.respond(); b.event('wc_fragments_refreshed'); await b.advance(1000);
+        assert.equal(b.requests.length, 1);
+    });
+    await test('2.4.2: items_in_cart cookie alone is enough to load the bar', async () => {
+        const b = browser(); b.state.cookie = 'woocommerce_items_in_cart=1';
+        await b.advance(1000); assert.equal(b.requests.length, 1);
+    });
+    await test('2.4.2: emptying the cart (cookies removed) hides without a request', async () => {
+        const b = await ready(false);
+        b.state.cookie = ''; b.state.empty = true; b.state.product = '';
+        b.event('removed_from_cart'); await b.advance(1000);
+        assert.equal(b.requests.length, 1);
+        assert.equal(b.calls.counter[b.calls.counter.length - 1], 0);
     });
     console.log('PASS: ' + passed + ' scheduler scenarios; no real HTTP requests made.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

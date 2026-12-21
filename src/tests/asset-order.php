@@ -133,7 +133,8 @@ foreach (array_values($assets['scripts']) as $index => $rel) {
     }
 }
 
-// 4. Recognized crawlers enqueue nothing; browser/missing agents retain all assets.
+// 4. Since 2.4.2 the user-agent never changes the assets (cache-safe): every agent,
+//    crawlers included, and a missing header receive exactly the normal assets.
 $normal_assets = $enqueued;
 $agents = [
     'Baiduspider' => true,
@@ -150,12 +151,11 @@ $agents = [
     'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36' => false,
     '' => false,
 ];
-foreach ($agents as $agent => $blocked) {
+foreach (array_keys($agents) as $agent) {
     $_SERVER['HTTP_USER_AGENT'] = $agent;
     $enqueued = ['styles' => [], 'scripts' => [], 'inline' => []];
     free_shipment_progressbar_enqueue_bar_assets();
-    $expected = $blocked ? ['styles' => [], 'scripts' => [], 'inline' => []] : $normal_assets;
-    if ($enqueued !== $expected) {
+    if ($enqueued !== $normal_assets) {
         $errors[] = 'Unexpected assets for user-agent: ' . ($agent ?: '(empty)');
     }
 }
@@ -172,4 +172,4 @@ if ($errors) {
 }
 echo 'PASS: stylesheet, 6 scripts in order with dependency chain, labels, and '
     . count($exported_by) . ' helpers passed only from earlier to later scripts; '
-    . count($agents) . ' user-agents plus missing header verified.' . PHP_EOL;
+    . count($agents) . ' user-agents plus missing header all receive the same assets.' . PHP_EOL;

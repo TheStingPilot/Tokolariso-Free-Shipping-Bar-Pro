@@ -1,11 +1,21 @@
 # External Contracts
 
-Contract baseline: production source 2.1.3, retained by 2.2.0, 2.2.1, 2.3.0 and 2.3.1. Version 2.4.0 adds the explicit crawler asset-loading exception below.
+Contract baseline: production source 2.1.3, retained by 2.2.0, 2.2.1, 2.3.0 and 2.3.1. Version 2.4.0 added the crawler asset-loading exception below; 2.4.2 removes it again and adds the empty-cart request guard.
 This document records observed behavior, including compatibility quirks; it is
 not a claim of exhaustive third-party certification. Changes require explicit
 review, characterization tests and release notes.
 
-## Crawler Asset-Loading Exception (2.4.0)
+## Empty-Cart Request Guard (2.4.2)
+
+The frontend does not call `get_free_shipping_progress` when neither the
+`woocommerce_items_in_cart` nor the `woocommerce_cart_hash` cookie has a value.
+It then sets the cart counter to 0 and hides the bar, matching the endpoint's
+`empty_cart` response. Endpoint, nonce, response schema and calculations are
+unchanged and still serve direct requests. Bar assets are enqueued identically
+for every user-agent again; the crawler exception below is withdrawn.
+
+## Crawler Asset-Loading Exception (2.4.0, withdrawn in 2.4.2)
+
 
 `free_shipment_progressbar_enqueue_bar_assets()` reads `HTTP_USER_AGENT`, defaults
 to an empty string, and returns before all its enqueues when the following
